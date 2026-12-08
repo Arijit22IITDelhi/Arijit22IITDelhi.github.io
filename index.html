@@ -29,7 +29,7 @@ html{scroll-padding-top:16px}
 .hero{position:relative;min-height:clamp(380px,52vw,640px);display:flex;align-items:flex-end;color:#fff;background:#0b2540;overflow:hidden}
 .hero .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,16,30,.78) 0%,rgba(4,16,30,.45) 38%,rgba(4,16,30,0) 62%),linear-gradient(0deg,rgba(4,16,30,.6) 0%,rgba(4,16,30,0) 45%)}
-.hero .txt{position:relative;width:100%;max-width:1140px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.hero .txt{position:relative;width:100%;margin:0;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(28px,5vw,56px) calc(max(0px,(100vw - 1140px)/2)*.5 + max(4vw,16px))}
 .hero h1{font-size:clamp(40px,6.4vw,68px);text-shadow:0 2px 18px rgba(0,20,40,.5)}
 .hero p.role{font-size:clamp(18px,2.1vw,23px);margin:12px 0 4px;max-width:720px;text-shadow:0 1px 10px rgba(0,20,40,.6)}
 .hero p.aff{color:#cfe6f5;margin:0}
@@ -141,6 +141,13 @@ html{scroll-padding-top:16px}
 .drawer ul{list-style:none;margin:0;padding:8px 0}
 .drawer a{display:block;padding:14px 24px;color:var(--ink);text-decoration:none;font-family:Montserrat,system-ui,sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;border-left:3px solid transparent}
 .drawer a:hover,.drawer a:focus-visible{background:var(--alt);border-left-color:var(--river);outline:none}
+.topnav{position:sticky;top:0;z-index:20;background:var(--navbg);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.topnav ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1240px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(8px,2vw,28px)}
+.topnav a{display:block;padding:18px 4px;color:var(--ink);text-decoration:none;font-family:Montserrat,system-ui,sans-serif;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;border-bottom:3px solid transparent}
+.topnav a:hover,.topnav a:focus-visible{color:var(--river);border-bottom-color:var(--river);outline:none}
+html{scroll-padding-top:64px}
+@media(min-width:901px){.burger{display:none}}
+@media(max-width:900px){.topnav{display:none}html{scroll-padding-top:0}}
 footer{background:#0b2540;color:#cfe6f5;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 :focus-visible{outline:3px solid var(--river);outline-offset:2px}
@@ -152,6 +159,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <div class="scrim" id="scrim" hidden></div>
 <nav class="drawer" id="drawer" aria-label="Sections" aria-hidden="true"><div class="dhead"><b>Menu</b><button id="dclose" aria-label="Close menu">×</button></div><ul><li><a href="#about">About</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#project">Project</a></li><li><a href="#cv">Experience</a></li><li><a href="#publications">Publications</a></li><li><a href="#metrics">Citations</a></li><li><a href="#coauthors">Collaborations</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 
+<nav class="topnav" aria-label="Sections"><ul><li><a href="#about">About</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#project">Project</a></li><li><a href="#cv">Experience</a></li><li><a href="#publications">Publications</a></li><li><a href="#metrics">Citations</a></li><li><a href="#coauthors">Collaborations</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 <header class="hero">
  <img class="cover" src="cover.jpg" alt="Illustration: a satellite observes a river basin from mountains to floodplain, with satellite data layers flowing into a data assimilation and land surface modelling system" width="1672" height="941">
  <div class="shade"></div>
