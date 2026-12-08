@@ -148,6 +148,19 @@ html{scroll-padding-top:16px}
 html{scroll-padding-top:64px}
 @media(min-width:901px){.burger{display:none}}
 @media(max-width:900px){.topnav{display:none}html{scroll-padding-top:0}}
+.lr{border-left:4px solid var(--river);padding:clamp(20px,3vw,32px)}
+.lrtag{display:inline-block;font:600 12px Montserrat,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--river);margin-bottom:8px}
+.lr h3{font-size:clamp(19px,2vw,24px);margin-bottom:12px}
+.lr p{margin:0 0 18px;color:var(--mute)}
+.lrstats{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lrstats li{background:var(--alt);border-radius:8px;padding:12px 14px}
+.lrstats b{display:block;font:700 clamp(18px,2vw,22px)/1.2 Montserrat,system-ui,sans-serif;color:var(--river);white-space:nowrap}
+.lrstats span{font-size:14px;color:var(--mute)}
+.lrbtns{display:flex;flex-wrap:wrap;gap:10px}
+.lrbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:6px;background:var(--river);color:#fff;text-decoration:none;font-weight:600;border:1px solid var(--river)}
+.lrbtn.ghost{background:transparent;color:var(--river)}
+.lrbtn:hover,.lrbtn:focus-visible{background:#0b2540;border-color:#0b2540;color:#fff}
+@media(max-width:600px){.lrstats{grid-template-columns:minmax(0,1fr)}}
 footer{background:#0b2540;color:#cfe6f5;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 :focus-visible{outline:3px solid var(--river);outline-offset:2px}
@@ -157,9 +170,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
 <div class="scrim" id="scrim" hidden></div>
-<nav class="drawer" id="drawer" aria-label="Sections" aria-hidden="true"><div class="dhead"><b>Menu</b><button id="dclose" aria-label="Close menu">×</button></div><ul><li><a href="#about">About</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#project">Project</a></li><li><a href="#cv">Experience</a></li><li><a href="#publications">Publications</a></li><li><a href="#metrics">Citations</a></li><li><a href="#coauthors">Collaborations</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<nav class="drawer" id="drawer" aria-label="Sections" aria-hidden="true"><div class="dhead"><b>Menu</b><button id="dclose" aria-label="Close menu">×</button></div><ul><li><a href="#about">About</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#project">Project</a></li><li><a href="#latest">Latest research</a></li><li><a href="#cv">Experience</a></li><li><a href="#publications">Publications</a></li><li><a href="#metrics">Citations</a></li><li><a href="#coauthors">Collaborations</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 
-<nav class="topnav" aria-label="Sections"><ul><li><a href="#about">About</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#project">Project</a></li><li><a href="#cv">Experience</a></li><li><a href="#publications">Publications</a></li><li><a href="#metrics">Citations</a></li><li><a href="#coauthors">Collaborations</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<nav class="topnav" aria-label="Sections"><ul><li><a href="#about">About</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#project">Project</a></li><li><a href="#latest">Latest research</a></li><li><a href="#cv">Experience</a></li><li><a href="#publications">Publications</a></li><li><a href="#metrics">Citations</a></li><li><a href="#coauthors">Collaborations</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 <header class="hero">
  <img class="cover" src="cover.jpg" alt="Illustration: a satellite observes a river basin from mountains to floodplain, with satellite data layers flowing into a data assimilation and land surface modelling system" width="1672" height="941">
  <div class="shade"></div>
@@ -234,6 +247,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div></section>
 
 
+<section class="band" id="latest"><div class="wrap">
+ <h2>Latest research</h2><p class="lede">Highlights from my most recent work</p>
+ <article class="card lr">
+  <div class="lrtxt">
+   <span class="lrtag">GMD preprint · 2026</span>
+   <h3>Peatland parameterization in Noah-MP v5.0 yields realistic peat water levels in the world’s largest tropical peatland complex</h3>
+   <p>The default Noah-MP land surface model has no peatland physics and puts the water table of the Congo Basin’s Cuvette Centrale peatlands well over a metre below the surface. Adding microtopography, peat soil properties, water-level-driven runoff and waterlogging stress brings it to the peat surface, and cuts the water-level error at 20 monitoring wells seven- to eightfold.</p>
+   <ul class="lrstats"><li><b>−1.75 → −0.12 m</b><span>median peat water level</span></li><li><b>1.35 → 0.17 m</b><span>median RMSE at 20 dip wells</span></li><li><b>19 of 20</b><span>wells better than PEATCLSM</span></li></ul>
+   <div class="lrbtns"><a class="lrbtn" href="research/congo-peat/">Explore the interactive research page <span aria-hidden="true">→</span></a><a class="lrbtn ghost" href="https://doi.org/10.5194/egusphere-2026-5287" target="_blank" rel="noopener">Read the preprint <span aria-hidden="true">↗</span></a></div>
+  </div>
+ </article>
+</div></section>
 <section class="band alt" id="cv"><div class="wrap">
  <h2>Education and experience</h2><p class="lede">From civil engineering to hydrology, modelling and satellites</p>
  <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
