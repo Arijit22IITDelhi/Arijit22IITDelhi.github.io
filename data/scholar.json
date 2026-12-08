@@ -1,0 +1,49 @@
+{
+ "updated": "2026-12-08",
+ "source": "manual",
+ "metrics": {
+  "citations": {
+   "all": 22,
+   "since": 22
+  },
+  "h_index": {
+   "all": 2,
+   "since": 2
+  },
+  "i10": {
+   "all": 1,
+   "since": 1
+  }
+ },
+ "perYear": [
+  [
+   2024,
+   1
+  ],
+  [
+   2025,
+   9
+  ],
+  [
+   2026,
+   12
+  ]
+ ],
+ "articles": [
+  {
+   "title": "Improved soil moisture estimation and detection of irrigation signal by incorporating SMAP soil moisture into the Indian Land Data Assimilation System (ILDAS)",
+   "year": 2024,
+   "citations": 17
+  },
+  {
+   "title": "Joint assimilation of satellite soil moisture and vegetation conditions improves estimates of gross primary production and evapotranspiration over South Asia",
+   "year": 2025,
+   "citations": 3
+  },
+  {
+   "title": "Trends and drivers of ecosystem water use efficiency and carbon uptake modeled across South Asia",
+   "year": 2026,
+   "citations": 2
+  }
+ ]
+}
