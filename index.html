@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arijit Chakraborty, research</title>
+<meta name="claude:search" content="A draft personal research website for a hydrology researcher working on land surface modelling, satellite remote sensing and data assimilation. Visitors read a profile, current project, expertise, a searchable publication list with plain-language summaries, co-authors and citation metrics. It opens with a full-width cover illustration of a satellite observing a river basin, with data layers feeding a modelling system. Similar to an academic homepage or research project site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clean project-site calm, white pages, one big banner image, centred section titles
+   IDEA: a satellite watching a river basin while a land model's grid takes in its observations
+   PICTURE: banner SVG: dawn sky, satellite with sensor swath, meandering river, forest, model grid and observation points
+   COLOUR and TYPE: deep river blue, sky cyan, leaf green accent on white; Schibsted Grotesk + Source Sans 3
+   LAYOUT: sticky white nav, full-width banner with title over it, then centred bands on white and pale blue */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1620);--alt:light-dark(#f1f6fa,#111e2a);--panel:light-dark(#ffffff,#152433);--ink:light-dark(#14212c,#e5eef5);--mute:light-dark(#566573,#9db0c0);
+--line:light-dark(#dfe7ee,#22374a);--river:light-dark(#1666a3,#6cc0ea);--moss:light-dark(#3f8a3a,#8fd18a);--navbg:light-dark(#ffffff,#0d1620)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;text-align:center}
+h2+.lede{text-align:center;color:var(--mute);max-width:640px;margin:0 auto 28px}
+h3{font-size:19px}
+a{color:var(--river)}
+html{scroll-padding-top:16px}
+.wrap{max-width:1140px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.band.alt{background:var(--alt)}
+.hero{position:relative;min-height:clamp(380px,52vw,640px);display:flex;align-items:flex-end;color:#fff;background:#0b2540;overflow:hidden}
+.hero .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,16,30,.78) 0%,rgba(4,16,30,.45) 38%,rgba(4,16,30,0) 62%),linear-gradient(0deg,rgba(4,16,30,.6) 0%,rgba(4,16,30,0) 45%)}
+.hero .txt{position:relative;width:100%;max-width:1140px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.hero h1{font-size:clamp(40px,6.4vw,68px);text-shadow:0 2px 18px rgba(0,20,40,.5)}
+.hero p.role{font-size:clamp(18px,2.1vw,23px);margin:12px 0 4px;max-width:720px;text-shadow:0 1px 10px rgba(0,20,40,.6)}
+.hero p.aff{color:#cfe6f5;margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:#fff;color:#0b2540;text-decoration:none;font-weight:600}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.6)}
+.btn:hover,.btn:focus-visible{background:#6cc0ea;color:#0b2540;outline:none}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.facts{margin:0;display:grid;gap:12px}.facts dt{font-size:14px;color:var(--mute)}.facts dd{margin:0;font-weight:600}
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.exp div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.exp b{display:block;font-family:Montserrat;margin-bottom:4px}.exp span{color:var(--mute);font-size:15px}
+.exp svg{width:34px;height:34px;margin-bottom:8px;color:var(--river)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.steps li{counter-increment:s;padding-left:46px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--river);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;text-align:center}
+.metric b{display:block;font-family:Montserrat;font-size:clamp(32px,5vw,46px);line-height:1}
+.metric span{color:var(--mute);font-size:15px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:140px;margin-top:30px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;background:var(--river);border-radius:4px 4px 0 0;position:relative}
+.bars div span{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap}
+.bars div i{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:13px;font-style:normal}
+.note{display:block;width:fit-content;margin:0 auto 18px;font-size:14px;color:var(--mute);border:1px dashed var(--mute);border-radius:8px;padding:4px 10px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.tools input{flex:1 1 240px;font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.tools button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--river);color:#fff;border-color:var(--river)}
+.pub{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:6px 18px}
+.pub .yr{font-family:Montserrat;color:var(--mute)}
+.pub .au{color:var(--mute);font-size:15px}.pub .au b{color:var(--ink)}
+.pub .ve{font-style:italic;font-size:15px}
+.kind{display:inline-block;font-size:13px;padding:1px 8px;border-radius:4px;margin-right:6px;font-style:normal;background:color-mix(in srgb,var(--river) 14%,transparent);color:var(--ink)}
+.kind.j{background:color-mix(in srgb,var(--moss) 18%,transparent)}
+.pub .ct{text-align:right;white-space:nowrap;font-weight:600}.pub .ct small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.pub details{grid-column:2/4}.pub summary{cursor:pointer;color:var(--river);font-size:15px;min-height:32px}
+.pub details p{margin:6px 0 0;max-width:72ch}
+.empty{color:var(--mute);padding:20px 0}
+.co{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.co div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.co i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;background:color-mix(in srgb,var(--river) 16%,transparent);color:var(--river)}
+.co b{display:block;line-height:1.2}.co span{color:var(--mute);font-size:14px}
+.tl{list-style:none;margin:0;padding:0 0 0 20px;border-left:2px solid var(--line);display:grid;gap:18px}
+.tl li{position:relative}.tl li::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--river);border:2px solid var(--bg)}
+.tl b{display:block;font-family:Montserrat}.tl span{display:block;color:var(--mute);font-size:15px}.tl small{color:var(--mute);font-size:14px;white-space:nowrap}
+.donuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:56px}
+.dn{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 20px;align-items:center}
+.dn figcaption{grid-column:1/-1;font-family:Montserrat,system-ui,sans-serif;font-weight:600}
+.dwrap{width:150px;height:150px}.dwrap svg{width:100%;height:100%}
+.dwrap circle.seg{transition:stroke-width .15s}.dwrap circle.seg:hover{stroke-width:20}
+.lg{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.lg li{display:flex;align-items:center;gap:8px}.lg i{width:12px;height:12px;border-radius:3px;flex:none}.lg b{margin-left:auto;font-variant-numeric:tabular-nums}
+.lg li.z{color:var(--mute)}
+.src{grid-column:1/-1;margin:0;color:var(--mute);font-size:13px}
+.viz{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--q1:#1d5fa8;--q2:#4f8fd6;--q3:#8fb9e8;--q4:#c9d9ea}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])) .viz{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--q1:#5aa2f0;--q2:#3b78c4;--q3:#2a5a92;--q4:#3a4a5c}}
+:root[data-theme=dark] .viz{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--q1:#5aa2f0;--q2:#3b78c4;--q3:#2a5a92;--q4:#3a4a5c}
+@media(max-width:420px){.dn{grid-template-columns:minmax(0,1fr)}.dwrap{margin:0 auto}}
+.clg{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;padding:0;margin:0 0 18px;font-size:15px}
+.clg li{display:flex;align-items:center;gap:8px}.clg i{width:12px;height:12px;border-radius:50%}
+.cnet{display:block}
+.netfig{position:relative;height:620px;max-width:1000px;margin:0 auto}.netfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.netfig .nd{cursor:default}.netfig .nd text{font-size:13px;fill:var(--ink)}
+.netfig.hov .lk,.netfig.hov .nd{opacity:.18}.netfig.hov .on{opacity:1}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.12);max-width:260px}
+.cbars{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.cbars li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 1.5em;gap:10px;align-items:center;font-size:14px}
+.cbars span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbars .tr{height:12px}.cbars .br{height:100%;border-radius:0 4px 4px 0}
+.cbars b{text-align:right;font-variant-numeric:tabular-nums}
+.cbars li.oh{display:flex;gap:8px;align-items:baseline;margin-top:8px;font-family:Montserrat,system-ui,sans-serif}.cbars li.oh b{text-align:left}.cbars li.oh small{color:var(--mute);font-family:"Open Sans",sans-serif}
+.netfig.hov .ol{opacity:.35}
+.cbars{display:none}
+.ob{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.ob:hover,.ob[aria-expanded=true]{background:var(--river);color:#fff;border-color:var(--river)}
+.ob::after{content:"";position:absolute;inset:-8px}
+.opan{position:absolute;z-index:3;width:280px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.opan header{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.opan header b{font-family:Montserrat,system-ui,sans-serif}.opan header small{color:var(--mute)}
+.opan header button{margin-left:auto;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
+.opan .cbars{display:grid}
+@media(max-width:820px){.netfig{height:500px}}
+@media(max-width:560px){.netfig{display:none}.cnet>.cbars{display:grid}}
+.pbg{position:relative;color:#eef5fb;background:#071c33}
+.ptitle{margin-bottom:clamp(20px,3vw,32px)}
+.pimg{position:relative;margin:0 calc(-1*max(5vw,16px)) clamp(24px,4vw,48px);line-height:0}
+.pimg img{display:block;width:100%;height:auto}
+.pimg::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(180deg,rgba(7,28,51,0),#071c33)}
+.pbg>.wrap{position:relative}
+.pbg h2,.pbg h3{color:#fff}.pbg p[style]{color:#b9d3e6!important}
+.pbg .card{background:rgba(10,30,50,.62);border-color:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.pbg .facts dt{color:#a9c4d8}.pbg .facts dd{color:#fff}
+.pbg a{color:#8fd3ff}
+.pbg .steps li::before{background:#6cc0ea;color:#06192b}
+.lead1{margin-top:0;font-size:18px}.pbg strong{color:#fff}
+.idrow{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,2vw,22px)}
+.avatar{flex:none;width:clamp(140px,18vw,220px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.9);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.burger{position:fixed;top:16px;left:16px;z-index:20;width:48px;height:48px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(7,28,51,.72);backdrop-filter:blur(6px);cursor:pointer;display:grid;place-content:center;gap:5px;padding:0}
+.burger span{display:block;width:22px;height:2px;border-radius:2px;background:#fff}
+.burger:hover,.burger:focus-visible{background:#1666a3}
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(3,12,22,.45)}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:40;width:min(300px,84vw);background:var(--bg);border-right:1px solid var(--line);box-shadow:8px 0 30px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dhead b{font-family:Montserrat,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+.dhead button{border:0;background:none;color:var(--ink);font-size:26px;width:44px;height:44px;cursor:pointer}
+.drawer ul{list-style:none;margin:0;padding:8px 0}
+.drawer a{display:block;padding:14px 24px;color:var(--ink);text-decoration:none;font-family:Montserrat,system-ui,sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;border-left:3px solid transparent}
+.drawer a:hover,.drawer a:focus-visible{background:var(--alt);border-left-color:var(--river);outline:none}
+footer{background:#0b2540;color:#cfe6f5;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+:focus-visible{outline:3px solid var(--river);outline-offset:2px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.metrics{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pub{grid-template-columns:minmax(0,1fr)}.pub .ct{text-align:left}.pub details{grid-column:1}}
+</style></head><body>
+
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Sections" aria-hidden="true"><div class="dhead"><b>Menu</b><button id="dclose" aria-label="Close menu">×</button></div><ul><li><a href="#about">About</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#project">Project</a></li><li><a href="#cv">Experience</a></li><li><a href="#publications">Publications</a></li><li><a href="#metrics">Citations</a></li><li><a href="#coauthors">Collaborations</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+
+<header class="hero">
+ <img class="cover" src="cover.jpg" alt="Illustration: a satellite observes a river basin from mountains to floodplain, with satellite data layers flowing into a data assimilation and land surface modelling system" width="1672" height="941">
+ <div class="shade"></div>
+ <div class="txt">
+  <div class="idrow"><img class="avatar" src="profile.jpg" alt="Portrait of Arijit Chakraborty" width="220" height="220"><div>
+  <h1>Arijit Chakraborty</h1>
+  <p class="role">Hydrology · Peatlands · Remote Sensing · Land Surface Modeling · Data Assimilation</p>
+  <p class="aff">PhD researcher, Department of Civil Engineering, KU Leuven, Belgium</p>
+  </div></div>
+  <div class="links">
+   <a class="btn" href="#publications">Publications</a>
+   <a class="btn ghost" href="https://scholar.google.com/citations?user=eSn-On0AAAAJ&amp;hl=en">Google Scholar</a>
+   <a class="btn ghost" href="https://www.linkedin.com/in/arijit-chakraborty-831508194/">LinkedIn</a>
+   <a class="btn ghost" href="https://orcid.org/0009-0002-2067-1488">ORCID</a>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="about"><div class="wrap two">
+ <div>
+  <h2 style="text-align:left">About</h2>
+  <p>I am a PhD researcher in the Department of Civil Engineering (Hydraulics and Geotechnics) at KU Leuven, Belgium, and a member of the Remote Sensing and Data Assimilation (RSDA) group.</p>
+  <p>My expertise lies in hydrological applications of satellite remote sensing and land surface modelling, brought together through data assimilation. I combine satellite observations with land surface models to produce reliable estimates of the water cycle where ground measurements are scarce. At KU Leuven I apply this to the tropical peatlands of the Congo Basin, where I develop and evaluate peatland hydrology in a land surface model and quantify how the peat and the river network exchange water.</p>
+  <p>My research is rooted in a background in civil engineering and water resources, which gives me a solid foundation in hydrology and hydraulics. After a BTech in Civil Engineering at NIT Agartala, I completed an MS by research in Water Resources Engineering at IIT Delhi (HydroSense Lab), where I assimilated satellite soil moisture and leaf area index into the Indian Land Data Assimilation System to improve soil moisture, evapotranspiration and productivity estimates across South Asia and to detect irrigation. This engineering perspective keeps my work focused on practical questions of water management.</p>
+ </div>
+ <aside class="card">
+  <dl class="facts">
+   <dt>Position</dt><dd>PhD researcher, KU Leuven</dd>
+   <dt>Department</dt><dd>Civil Engineering, Hydraulics and Geotechnics, since September 2024</dd>
+
+
+
+  </dl>
+ </aside>
+</div></section>
+
+<section class="band alt" id="expertise"><div class="wrap">
+ <h2>Expertise</h2><p class="lede">The core areas of my research</p>
+ <div class="exp">
+  <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z"/></svg><b>Hydrology</b><span>Water balance, soil moisture, evapotranspiration and river–floodplain exchange</span></div>
+  <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20c4-3 8-3 13 0s9 3 13 0M3 26c4-3 8-3 13 0s9 3 13 0M10 14V6M16 14V4M22 14V7"/></svg><b>Peatlands</b><span>Water table, inundation and carbon in tropical peatlands</span></div>
+  <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="12" y="6" width="8" height="8" rx="1"/><path d="M4 10h8M20 10h8M16 14l-8 14h16z"/></svg><b>Remote Sensing</b><span>Satellite observations of soil moisture, vegetation, water storage and flooding</span></div>
+  <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 26h24M7 22l5-8 5 5 5-9 4 6"/></svg><b>Land Surface Modeling</b><span>Developing and evaluating process-based land surface models</span></div>
+  <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="5"/><path d="M16 4v5M16 23v5M4 16h5M23 16h5"/></svg><b>Data Assimilation</b><span>Merging satellite observations into models for better estimates</span></div>
+ </div>
+</div></section>
+
+<section class="band pbg" id="project"><h2 class="ptitle">Current project</h2><div class="pimg"><img src="project-bg.jpg" alt="Illustration: satellite data layers over Africa, the Congo Basin river network, and a modelling cycle linking satellite data, peatland water table and river exchange" width="1672" height="941" loading="lazy"></div><div class="wrap two">
+ <div>
+  
+  <p class="lead1">I am currently working on the project <strong>EO4PEAT: Earth Observation for Understanding and Monitoring Changing Conditions in Tropical Peatlands</strong>. My research within it focuses on the two-way interaction between peatlands and rivers in the Cuvette Centrale region of the central Congo Basin, which I quantify by combining hydrological modelling with Earth observation data.</p>
+  <p>The Congo peatlands hold a vast store of carbon that stays locked away only while the peat stays wet. Yet most land surface models treat peat like ordinary soil and simulate its water table far too deep. EO4PEAT, a Belgian Science Policy (BELSPO) STEREO 4 network, builds satellite tools and satellite-informed models to monitor the water in these peatlands and to tell human disturbance apart from climate change.</p>
+  <p>Within EO4PEAT, I lead the land surface modelling at KU Leuven:</p>
+  <ol class="steps">
+   <li>Make a land surface model peat-aware: peat soil properties, small-scale surface relief, subgrid flooding, and runoff and evapotranspiration that respond to the water table.</li>
+   <li>Couple the peatlands to the river network through a river routing model, to quantify how water moves between river and peat in both directions.</li>
+   <li>Constrain the model with satellite data, through water storage assimilation and inundation maps.</li>
+   <li>Test it all against monitoring wells and river gauges in the Cuvette Centrale.</li>
+  </ol>
+ </div>
+ <aside class="card">
+  <dl class="facts">
+   <dt>Role</dt><dd>PhD researcher, KU Leuven, September 2024 to 2028</dd>
+   <dt>Funded by</dt><dd>Belgian Science Policy Office (BELSPO)</dd>
+   <dt>Duration</dt><dd>December 2023 to July 2029</dd>
+
+   <dt>Partners</dt><dd>KU Leuven, Ghent University, UCLouvain, University of Kinshasa, NTU Singapore</dd>
+   <dt>Study area</dt><dd>Congo Basin</dd>
+   <dt>Links</dt><dd><a href="https://eo.belspo.be/en/stereo-in-action/projects/eo-understanding-and-monitoring-changing-conditions-tropical-peatlands">BELSPO project page</a><br><a href="https://congobasinscience.net/project/eo4peat/">Congo Basin Science Initiative</a><br><a href="https://ees.kuleuven.be/project/eo4peat">KU Leuven project page</a></dd>
+  </dl>
+ </aside>
+</div></section>
+
+
+<section class="band alt" id="cv"><div class="wrap">
+ <h2>Education and experience</h2><p class="lede">From civil engineering to hydrology, modelling and satellites</p>
+ <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+  <div><h3 style="margin-bottom:12px">Experience</h3><ol class="tl" id="exp"></ol></div>
+  <div><h3 style="margin-bottom:12px">Education</h3><ol class="tl" id="edu"></ol></div>
+ </div>
+</div></section>
+<section class="band" id="publications"><div class="wrap">
+ <h2>Publications</h2><p class="lede">Journal articles, preprints and conference abstracts.</p>
+ <span class="note">Citation counts per paper are updated weekly from Google Scholar.</span>
+ <div class="tools">
+  <input id="q" type="search" placeholder="Search titles, authors, venues" aria-label="Search publications">
+  <button id="sy" aria-pressed="true">Newest first</button><button id="sc" aria-pressed="false">Most cited</button><button id="sj" aria-pressed="false">Journal papers only</button>
+ </div>
+ <div id="pubs"></div>
+</div></section>
+
+<section class="band alt" id="metrics"><div class="wrap viz">
+ <h2>Citations</h2><p class="lede">Updated automatically from Google Scholar</p>
+ <div class="metrics" id="m"></div>
+ <div class="bars" id="bars" aria-label="Citations per year"></div>
+ <div class="donuts">
+  <figure class="dn"><figcaption>Publications by type</figcaption><div class="dwrap"><svg id="d1" viewBox="0 0 120 120" role="img"></svg></div><ul class="lg" id="l1"></ul></figure>
+  <figure class="dn"><figcaption>Journal articles by quartile</figcaption><div class="dwrap"><svg id="d2" viewBox="0 0 120 120" role="img"></svg></div><ul class="lg" id="l2"></ul><p class="src">Quartiles from SCImago Journal Rank (SJR), best category</p></figure>
+ </div>
+ <p style="margin-top:34px;color:var(--mute);font-size:15px;text-align:center" id="upd"></p>
+</div></section>
+
+<section class="band" id="coauthors"><div class="wrap viz">
+ <h2>Collaborations</h2><p class="lede">The organisations I collaborate with, coloured by country. Bigger circles and thicker links mean more shared papers. Press ↖ beside an organisation to see who and how many papers.</p>
+ <ul class="clg" id="clg"></ul>
+ <div class="cnet">
+  <div class="netfig"><svg id="net" role="img" aria-label="Collaborator network"></svg><div id="obtn"></div><div class="tip" id="tip" hidden></div><div class="opan" id="opan" hidden></div></div>
+  <ol class="cbars" id="cbars"></ol>
+ </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+ <div><b style="color:#fff">Contact</b><br>Department of Civil Engineering<br>Hydraulics and Geotechnics, Leuven (Arenberg)<br>Kasteelpark Arenberg 40 - box 2448<br>Room 01.12<br>3001 Leuven, Belgium<br><a href="mailto:arijit.chakraborty@kuleuven.be" style="color:#fff">arijit.chakraborty@kuleuven.be</a><br>ORCID: <a href="https://orcid.org/0009-0002-2067-1488" style="color:#fff">0009-0002-2067-1488</a></div>
+ <div>Publication data synced from Google Scholar.</div>
+</div></footer>
+
+<script>
+(async()=>{
+const ME="Arijit Chakraborty";
+const DATA={
+ updated:"2026-12-08",
+ metrics:{citations:{all:22,since:22},h_index:{all:2,since:2},i10:{all:1,since:1}},
+ perYear:[[2024,1],[2025,9],[2026,12]],
+ pubs:[
+  {t:"Peatland hydrology in Noah-MP land surface model v5.0: parameterization and evaluation over the Congo peatlands",a:[ME,"Patrick Willems","Gabriëlle J. M. De Lannoy","David M. Mocko","Sujay V. Kumar","Cenlin He","Landry N. Nkaba","Bart Crezee","Raphael M. Tshimanga","Augusto Getirana","Michel Bechtold"],v:"EGUsphere (preprint)",k:"Preprint",y:2026,c:0,u:"https://egusphere.copernicus.org/preprints/2026/egusphere-2026-5287/",s:"Standard land surface models simulate the Congo peatlands poorly. We added peat-specific hydrology to the model: subgrid flooding, runoff that depends on the water table, and evapotranspiration controlled by water level. Tested against 20 monitoring wells and GRACE satellite data, the simulated water table rose from about 1.4 to 1.75 m below the surface to within a few centimetres of it, matching what is seen in the field, and agreement with GRACE water storage improved."},
+  {t:"Trends and drivers of ecosystem water use efficiency and carbon uptake modeled across South Asia",a:[ME,"Manabendra Saharia","Sumedha Chakma","Sujay V. Kumar"],v:"Agricultural Water Management 328, 110321",k:"Journal",q:"Q1",y:2026,c:2,s:"Using the Indian Land Data Assimilation System with dynamic vegetation, we modelled plant carbon uptake (GPP), evapotranspiration and water use efficiency across South Asia from 1985 to 2023. Uptake and efficiency are highest in the Himalayan and northeastern regions and lowest in the arid northwest, and water use efficiency has risen significantly across many northern and central agro-ecological zones, with temperature as its main climatic driver."},
+  {t:"Advancing tropical peatland hydrology in the Noah-MP land surface model",a:[ME,"Patrick Willems","Gabriëlle J. M. De Lannoy","David M. Mocko","Sujay V. Kumar","Cenlin He","Landry N. Nkaba","Bart Crezee","Raphael M. Tshimanga","Michel Bechtold"],v:"EGU General Assembly 2026, Vienna, EGU26-15064",k:"Conference",y:2026,c:0,u:"https://doi.org/10.5194/egusphere-egu26-15064",s:"First results of the peatland model work: new peat soil parameters, microtopography, runoff and evapotranspiration schemes, compared with the default scheme. With CHIRPS rainfall, error in simulated water levels fell by about 86% and agreement with GRACE water storage improved."},
+  {t:"CYGNSS based mapping of inundation dynamics in Congo peatlands using machine learning",a:["Yulin Pan","Michel Bechtold","Alexander Cobb",ME,"Jiarong Ma","Landry N. Nkaba","Raphael M. Tshimanga","Frieke Van Coillie","Sébastien Lambot"],v:"EGU General Assembly 2026, Vienna, EGU26-20351",k:"Conference",y:2026,c:0,u:"https://doi.org/10.5194/egusphere-egu26-20351",s:"Draft summary to confirm: uses signals from the CYGNSS satellite constellation with machine learning to map how flooding in the Congo peatlands expands and shrinks over time."},
+  {t:"Joint assimilation of satellite soil moisture and vegetation conditions improves estimates of gross primary production and evapotranspiration over South Asia",a:[ME,"Manabendra Saharia"],v:"Agricultural and Forest Meteorology 373, 110765",k:"Journal",q:"Q1",y:2025,c:3,s:"Draft summary to confirm: assimilating satellite soil moisture and leaf area index together into a land surface model gives better estimates of plant carbon uptake and evapotranspiration across South Asia than using either alone."},
+  {t:"Improved soil moisture estimation and detection of irrigation signal by incorporating SMAP soil moisture into the Indian Land Data Assimilation System (ILDAS)",a:[ME,"Manabendra Saharia","Sumedha Chakma","Dharmendra Kumar Pandey","Kondapalli Niranjan Kumar","Praveen K. Thakur","Sujay V. Kumar","Augusto Getirana"],v:"Journal of Hydrology 638, 131581",k:"Journal",q:"Q1",y:2024,c:17,s:"Draft summary to confirm: assimilating SMAP satellite soil moisture into the Indian Land Data Assimilation System improves soil moisture estimates over India and reveals the signal of irrigation, which the model alone does not represent."},
+  {t:"Enhancing gross primary productivity and evapotranspiration estimates through joint assimilation of soil moisture and leaf area index in the Brahmaputra River Basin",a:[ME,"Manabendra Saharia"],v:"AGU Annual Meeting 2024, Washington DC",k:"Conference",y:2024,c:0,u:"https://agu.confex.com/agu/agu24/meetingapp.cgi/Paper/1566532",s:"Draft summary to confirm: tests joint assimilation of soil moisture and leaf area index in the Brahmaputra basin to improve estimates of plant productivity and evapotranspiration."},
+  {t:"Incorporating data assimilation into land surface model simulation for better estimation of surface soil moisture over India",a:[ME,"Manabendra Saharia","Sumedha Chakma","Sujay V. Kumar","Augusto Getirana"],v:"EGU General Assembly 2024, Vienna, EGU24-1160",k:"Conference",y:2024,c:0,s:"Draft summary to confirm: early results of assimilating satellite soil moisture into a land surface model to improve surface soil moisture estimates over India."}
+ ]
+};
+// Fresh Google Scholar numbers, written weekly by .github/workflows/scholar.yml into data/scholar.json.
+// If the file is missing or unreadable, the numbers written above are shown instead.
+try{
+ const r=await fetch('data/scholar.json',{cache:'no-cache'});
+ if(r.ok){
+  const S=await r.json();
+  const norm=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2);
+  const sim=(a,b)=>{const A=new Set(norm(a)),B=new Set(norm(b));if(!A.size||!B.size)return 0;let n=0;A.forEach(w=>{if(B.has(w))n++});return n/Math.max(A.size,B.size)};
+  if(S.metrics&&S.metrics.citations)DATA.metrics=S.metrics;
+  if(Array.isArray(S.perYear)&&S.perYear.length)DATA.perYear=S.perYear;
+  if(S.updated)DATA.updated=S.updated;
+  if(Array.isArray(S.articles))DATA.pubs.forEach(p=>{let best=null,bs=0;S.articles.forEach(a=>{const s=sim(p.t,a.title);if(s>bs){bs=s;best=a}});if(best&&bs>=0.75&&Number.isFinite(+best.citations))p.c=+best.citations});
+ }
+}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const EDU=[["PhD, Hydraulics and Geotechnics","KU Leuven, Belgium","2024 to 2028","Monitoring and modelling peatland hydrology"],["MS (Research), Water Resources Engineering","Indian Institute of Technology Delhi","2022 to 2024","CGPA 9.58. Land surface modelling, remote sensing and data assimilation for water management and water use efficiency"],["BTech, Civil Engineering","National Institute of Technology Agartala","2017 to 2021","CGPA 8.73"]];
+const EXP=[["PhD Researcher","Remote Sensing and Data Assimilation (RSDA) group, KU Leuven","2024 to present","","https://www.linkedin.com/company/rsda-research-group/"],["MS Research Scholar","HydroSense Lab, IIT Delhi","2022 to 2024","","https://hydrosense.iitd.ac.in/"]];
+const tl=a=>a.map(([h,w,d,n,u])=>`<li><b>${esc(h)}</b><span>${u?`<a href="${esc(u)}">${esc(w)}</a>`:esc(w)} · <small>${esc(d)}</small></span>${n?`<span>${esc(n)}</span>`:''}</li>`).join('');
+$('edu').innerHTML=tl(EDU);$('exp').innerHTML=tl(EXP);
+const M=DATA.metrics,since=new Date().getFullYear()-5;
+$('m').innerHTML=[["Citations",M.citations],["h-index",M.h_index],["i10-index",M.i10]].map(([l,v])=>`<div class="metric"><b>${esc(v.all)}</b><span>${l}, all time</span><br><span>${esc(v.since)} since ${since}</span></div>`).join('');
+const mx=Math.max(1,...DATA.perYear.map(p=>p[1]));
+$('bars').innerHTML=DATA.perYear.map(([y,n])=>`<div style="height:${n/mx*100}%"><i>${esc(n)}</i><span>${esc(y)}</span></div>`).join('');
+const donut=(svg,lg,items,unit)=>{
+ const tot=items.reduce((s,x)=>s+x[1],0),r=46,C=2*Math.PI*r,live=items.filter(x=>x[1]>0),gap=live.length>1?2:0;let off=0,h='';
+ h+=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="16"/>`;
+ for(const [n,v,c] of items){if(!v)continue;const L=v/tot*C;h+=`<circle class="seg" cx="60" cy="60" r="${r}" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${Math.max(L-gap,0.01)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"><title>${esc(n)}: ${v} of ${tot} (${Math.round(v/tot*100)}%)</title></circle>`;off+=L}
+ h+=`<text x="60" y="69" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="28" font-weight="700" fill="currentColor">${tot}</text>`;
+ $(svg).innerHTML=h;$(svg).setAttribute('aria-label',items.map(([n,v])=>n+' '+v).join(', '));
+ $(lg).innerHTML=items.map(([n,v,c])=>`<li class="${v?'':'z'}"><i style="background:${v?c:'var(--line)'}"></i>${esc(n)}<b>${v}</b></li>`).join('');
+};
+const nk=k=>DATA.pubs.filter(p=>p.k===k).length, jq=q=>DATA.pubs.filter(p=>p.k==="Journal"&&p.q===q).length;
+donut('d1','l1',[["Journal articles",nk("Journal"),"var(--s1)"],["Conference papers",nk("Conference"),"var(--s2)"],["Preprints",nk("Preprint"),"var(--s3)"],["Book chapters",nk("Book chapter"),"var(--s4)"]],"outputs");
+donut('d2','l2',[["Q1",jq("Q1"),"var(--q1)"],["Q2",jq("Q2"),"var(--q2)"],["Q3",jq("Q3"),"var(--q3)"],["Others",DATA.pubs.filter(p=>p.k==="Journal"&&!["Q1","Q2","Q3"].includes(p.q)).length,"var(--q4)"]],"journal articles");
+$('upd').textContent='Last synced with Google Scholar: '+DATA.updated;
+let sort='y',jonly=false;
+const render=()=>{
+ const q=$('q').value.trim().toLowerCase();
+ const list=DATA.pubs.filter(p=>(!jonly||p.k==="Journal")&&(!q||(p.t+' '+p.a.join(' ')+' '+p.v).toLowerCase().includes(q))).sort((a,b)=>b[sort]-a[sort]||b.y-a.y);
+ $('pubs').innerHTML=list.length?list.map(p=>`<article class="pub"><div class="yr">${esc(p.y)}</div><div><h3>${p.u?`<a href="${esc(p.u)}">${esc(p.t)}</a>`:esc(p.t)}</h3><div class="au">${p.a.map(n=>n===ME?'<b>'+esc(n)+'</b>':esc(n)).join(', ')}</div><div class="ve"><span class="kind ${p.k==="Journal"?"j":""}">${esc(p.k)}</span>${esc(p.v)}</div></div><div class="ct">${esc(p.c)}<small>citations</small></div></article>`).join(''):'<p class="empty">No publications match that search.</p>';
+};
+const sy=$('sy'),sc=$('sc'),sj=$('sj');
+sy.onclick=()=>{sort='y';sy.setAttribute('aria-pressed','true');sc.setAttribute('aria-pressed','false');render()};
+sc.onclick=()=>{sort='c';sc.setAttribute('aria-pressed','true');sy.setAttribute('aria-pressed','false');render()};
+sj.onclick=()=>{jonly=!jonly;sj.setAttribute('aria-pressed',String(jonly));render()};
+$('q').oninput=render;
+render();
+const AFF={"Manabendra Saharia":"IIT Delhi","Sumedha Chakma":"IIT Delhi","Dharmendra Kumar Pandey":"ISRO","Praveen K. Thakur":"ISRO","Kondapalli Niranjan Kumar":"Ministry of Earth Sciences","Sujay V. Kumar":"NASA Goddard","Augusto Getirana":"NASA Goddard","David M. Mocko":"NASA Goddard","Cenlin He":"NSF NCAR","Patrick Willems":"KU Leuven","Gabriëlle J. M. De Lannoy":"KU Leuven","Michel Bechtold":"KU Leuven","Yulin Pan":"UCLouvain","Jiarong Ma":"UCLouvain","Sébastien Lambot":"UCLouvain","Frieke Van Coillie":"Ghent University","Landry N. Nkaba":"University of Kinshasa","Raphael M. Tshimanga":"University of Kinshasa","Bart Crezee":"University of Leeds","Alexander Cobb":"NTU Singapore"};
+const ORGC={"KU Leuven":"Belgium","UCLouvain":"Belgium","Ghent University":"Belgium","IIT Delhi":"India","ISRO":"India","Ministry of Earth Sciences":"India","NASA Goddard":"USA","NSF NCAR":"USA","University of Kinshasa":"DR Congo","University of Leeds":"UK","NTU Singapore":"Singapore"};
+const CC={"Belgium":"var(--s1)","India":"var(--s2)","USA":"var(--s3)","DR Congo":"var(--s4)","UK":"var(--s5)","Singapore":"var(--s6)"};
+const co={};DATA.pubs.forEach(p=>p.a.forEach(n=>{if(n===ME)return;(co[n]||(co[n]={n,c:0})).c++}));
+const people=Object.values(co).map(o=>({...o,org:AFF[o.n]||"Other"}));
+const orgs={};people.forEach(o=>{(orgs[o.org]||(orgs[o.org]={org:o.org,cty:ORGC[o.org]||"Other",m:[],c:0})).m.push(o);orgs[o.org].c+=o.c});
+const ctyOrd=Object.keys(CC);const OL=Object.values(orgs).sort((a,b)=>ctyOrd.indexOf(a.cty)-ctyOrd.indexOf(b.cty)||b.c-a.c);
+OL.forEach(g=>g.m.sort((a,b)=>b.c-a.c));
+const col=o=>CC[ORGC[o.org]]||'var(--mute)';
+$('clg').innerHTML=ctyOrd.map(k=>`<li><i style="background:${CC[k]}"></i>${k}</li>`).join('');
+const mxc=Math.max(...people.map(o=>o.c));
+$('cbars').innerHTML=OL.map(g=>`<li class="oh"><b>${esc(g.org)}</b><small>${esc(g.cty)}</small></li>`+g.m.map(o=>`<li><span class="n" title="${esc(o.n)}">${esc(o.n)}</span><span class="tr"><span class="br" style="display:block;width:${o.c/mxc*100}%;background:${col(o)}"></span></span><b>${o.c}</b></li>`).join('')).join('');
+const net=$('net'),fig=net.parentNode,tip=$('tip');
+const obtn=$('obtn'),opan=$('opan');let openOrg=null;
+const rows=g=>g.m.map(o=>`<li><span class="n" title="${esc(o.n)}">${esc(o.n)}</span><span class="tr"><span class="br" style="display:block;width:${o.c/mxc*100}%;background:${col(o)}"></span></span><b>${o.c}</b></li>`).join('');
+const placeBtns=(btns,W)=>{
+ obtn.innerHTML=btns.map((b,i)=>{const bx=b.anc==='middle'?b.x:b.x+(b.anc==='start'?-2:2);const by=b.anc==='middle'?b.y-18:b.y;return `<button class="ob" data-i="${i}" style="left:${bx}px;top:${by}px" aria-expanded="false" aria-label="Show collaborators at ${esc(b.g.org)}">↖</button>`}).join('');
+ obtn.querySelectorAll('.ob').forEach(el=>el.onclick=e=>{e.stopPropagation();const b=btns[+el.dataset.i];
+  if(openOrg===b.g.org){closePan();return}
+  openOrg=b.g.org;obtn.querySelectorAll('.ob').forEach(x=>x.setAttribute('aria-expanded','false'));el.setAttribute('aria-expanded','true');
+  opan.innerHTML=`<header><b>${esc(b.g.org)}</b><small>${esc(b.g.cty)} · ${b.g.c} shared</small><button aria-label="Close">×</button></header><ol class="cbars">${rows(b.g)}</ol>`;
+  opan.hidden=false;const pw=280,ph=opan.offsetHeight;let px=b.x-pw-10,py=b.y-ph-10;if(px<4)px=Math.min(b.x+14,W-pw-4);if(py<4)py=b.y+18;opan.style.left=px+'px';opan.style.top=py+'px';
+  opan.querySelector('header button').onclick=closePan;});
+ if(openOrg){const i=btns.findIndex(b=>b.g.org===openOrg);openOrg=null;if(i>=0)obtn.querySelector(`.ob[data-i="${i}"]`).click()}
+};
+const closePan=()=>{openOrg=null;opan.hidden=true;obtn.querySelectorAll('.ob').forEach(x=>x.setAttribute('aria-expanded','false'))};
+document.addEventListener('click',e=>{if(!opan.hidden&&!opan.contains(e.target))closePan()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePan()});
+
+const drawNet=()=>{
+ const W=net.clientWidth,H=net.clientHeight;if(!W||!H)return;
+ const cx=W/2,cy=H/2,R=Math.min(W*0.30,H*0.33),tot=OL.reduce((s,g)=>s+g.m.length+1.2,0);let acc=0,h='',nodes=[],btns=[];
+ OL.forEach(g=>{const span=(g.m.length+1.2)/tot*2*Math.PI,a=-Math.PI/2+acc+span/2;acc+=span;
+  const gx=cx+R*Math.cos(a),gy=cy+R*Math.sin(a),cr=g.m.length>1?10+g.m.length*7:0,c=col(g.m[0]);
+  h+=`<line class="lk" data-g="${esc(g.org)}" x1="${cx}" y1="${cy}" x2="${gx}" y2="${gy}" stroke="${c}" stroke-opacity=".5" stroke-width="${1+g.c*0.9}"/>`;
+  if(g.m.length>1)h+=`<circle cx="${gx}" cy="${gy}" r="${cr+16}" fill="${c}" fill-opacity=".10" stroke="${c}" stroke-opacity=".35"/>`;
+  g.m.forEach((o,j)=>{const b=a+j/g.m.length*2*Math.PI;nodes.push({o,g,x:gx+cr*Math.cos(b),y:gy+cr*Math.sin(b)})});
+  const ca=Math.cos(a),lr=R+cr+46,lx=cx+lr*ca,ly=cy+lr*Math.sin(a),anc=Math.abs(ca)<0.25?'middle':ca>0?'start':'end';
+  btns.push({g,x:lx+(anc==='start'?-16:anc==='end'?16:0)+(anc==='middle'?0:0),y:ly+(Math.abs(ca)<0.25?(Math.sin(a)>0?12:-2):4)-4,anc});
+  h+=`<text class="ol" x="${lx}" y="${ly+(Math.abs(ca)<0.25?(Math.sin(a)>0?12:-2):4)}" text-anchor="${anc}" font-family="Montserrat,sans-serif" font-weight="600" font-size="13" fill="var(--ink)">${esc(g.org)}</text>`;
+ });
+ nodes.forEach(({o,g,x,y},i)=>{const r=5+o.c*2.6;h+=`<g class="nd" data-i="${i}" data-g="${esc(g.org)}" tabindex="0"><circle cx="${x}" cy="${y}" r="${r+8}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}" fill="${col(o)}" stroke="var(--bg)" stroke-width="2"/></g>`});
+ h+=`<circle cx="${cx}" cy="${cy}" r="34" fill="var(--river)" stroke="var(--bg)" stroke-width="3"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="15" fill="#fff">AC</text>`;
+ net.innerHTML=h;
+ placeBtns(btns,W);
+ net.querySelectorAll('.nd').forEach(el=>{const {o,g,x,y}=nodes[+el.dataset.i];
+  const on=()=>{fig.classList.add('hov');net.querySelectorAll(`[data-g="${CSS.escape(g.org)}"]`).forEach(e=>e.classList.add('on'));tip.hidden=false;tip.innerHTML=`<b>${esc(o.n)}</b><br>${esc(g.org)}, ${esc(g.cty)}<br>${o.c} shared ${o.c>1?'papers':'paper'}`;tip.style.left=Math.min(Math.max(x+14,4),W-220)+'px';tip.style.top=(y+14)+'px'};
+  const off=()=>{fig.classList.remove('hov');net.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));tip.hidden=true};
+  el.addEventListener('mouseenter',on);el.addEventListener('mouseleave',off);el.addEventListener('focus',on);el.addEventListener('blur',off)});
+};
+const netRO=new ResizeObserver(drawNet);netRO.observe(net);
+})();
+{const bg=document.getElementById('burger'),dr=document.getElementById('drawer'),sc=document.getElementById('scrim');
+const openD=()=>{dr.classList.add('open');dr.setAttribute('aria-hidden','false');sc.hidden=false;bg.setAttribute('aria-expanded','true');dr.querySelector('a').focus()};
+const closeD=()=>{dr.classList.remove('open');dr.setAttribute('aria-hidden','true');sc.hidden=true;bg.setAttribute('aria-expanded','false')};
+bg.onclick=openD;sc.onclick=closeD;document.getElementById('dclose').onclick=()=>{closeD();bg.focus()};
+dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeD));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open')){closeD();bg.focus()}});}
+</script>
+</body></html>
