@@ -452,7 +452,7 @@ document.getElementById('skbox').innerHTML=MET.map(([name,ix,[lo,hi],ticks])=>{
  s+=ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"${t===0?' stroke-width="1.6"':''}/><text x="${L-5}" y="${y(t)+4}" text-anchor="end">${t}</text>`).join('');
  RUNS.forEach(([k,n,c],j)=>{const v=Object.values(ST).map(w=>w[k][ix]).sort((a,b)=>a-b),x=L+bw*j+bw/2,hw=bw*0.3;
   const [q1,md,q3]=[q(v,.25),q(v,.5),q(v,.75)];
-  s+=`<g><title>${n}: median ${md.toFixed(2)}, middle half ${q1.toFixed(2)} to ${q3.toFixed(2)}</title><path d="M${x} ${y(v[0])}V${y(q1)}M${x} ${y(q3)}V${y(v[v.length-1])}M${x-hw/2} ${y(v[0])}H${x+hw/2}M${x-hw/2} ${y(v[v.length-1])}H${x+hw/2}" stroke="${c}" stroke-width="1.5" fill="none"/><rect x="${x-hw}" y="${y(q3)}" width="${2*hw}" height="${Math.max(1.5,y(q1)-y(q3))}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="1.6" rx="2"/><line x1="${x-hw}" x2="${x+hw}" y1="${y(md)}" y2="${y(md)}" stroke="${c}" stroke-width="3"/>`;
+  s+=`<g><title>${n}: median ${md.toFixed(2)}, middle half ${q1.toFixed(2)} to ${q3.toFixed(2)}</title><path d="M${x} ${y(v[0])}V${y(q1)}M${x} ${y(q3)}V${y(v[v.length-1])}" stroke="${c}" stroke-width="1.5" fill="none"/><path d="M${x-hw*.55} ${y(v[0])}H${x+hw*.55}M${x-hw*.55} ${y(v[v.length-1])}H${x+hw*.55}" stroke="${c}" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="${x-hw}" y="${y(q3)}" width="${2*hw}" height="${Math.max(1.5,y(q1)-y(q3))}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="1.6" rx="2"/><line x1="${x-hw}" x2="${x+hw}" y1="${y(md)}" y2="${y(md)}" stroke="${c}" stroke-width="3"/>`;
   s+='</g>'});
  return s+'</svg>'}).join('');
 }
