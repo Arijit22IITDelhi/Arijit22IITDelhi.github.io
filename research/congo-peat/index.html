@@ -23,7 +23,7 @@
 --sea:light-dark(#d4e6f3,#0a1824);--land:light-dark(#eef1f4,#16232f);--land1:light-dark(#fdfdfb,#1c2c3b);--landh:light-dark(#e8f1f8,#243a4e);--bord:light-dark(#9db0c0,#4f6a82);--riv:light-dark(#3d8fd1,#6cc0ea);--peatc:light-dark(#8a5a2b,#d09a62);
 --soilu:light-dark(#c9a57b,#8a6a48);--soils:light-dark(#6b4423,#4a3020);--water:light-dark(#4f9fdc,#3b86c4);--sky:light-dark(#eef6fc,#12202d);
 --f2bg:light-dark(#e6eff7,#13212e);--f2edge:light-dark(#4b5d6e,#7f93a6);--f2head:light-dark(#dbe9f6,#1d3550);--f2pill:light-dark(#e9dcf3,#3a2d4d);--f2pille:light-dark(#9b7cb8,#b99bd6);
---r-mer0:light-dark(#f2a600,#d28e05);--r-ch0:light-dark(#f47230,#e76624);--r-mer1:light-dark(#4f8fd6,#5aa2f0);--r-ch1:light-dark(#1666a3,#6cc0ea);--r-clsm:light-dark(#3f8a3a,#8fd18a)}
+--f-clsm:light-dark(#0E0D0D,#eef2f6);--f-ch1:light-dark(#0A6194,#5fb0ea);--f-mer1:light-dark(#B85408,#f08a3c);--f-ch0:light-dark(#369C81,#5cc9a9);--f-mer0:light-dark(#962E68,#dd7ab2);--f-obs:light-dark(#008000,#4ccf5c);--f-gs:light-dark(#8a8a8a,#9aa4ad);--r-mer0:light-dark(#f2a600,#d28e05);--r-ch0:light-dark(#f47230,#e76624);--r-mer1:light-dark(#4f8fd6,#5aa2f0);--r-ch1:light-dark(#1666a3,#6cc0ea);--r-clsm:light-dark(#3f8a3a,#8fd18a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Open Sans",system-ui,sans-serif;overflow-x:clip}
@@ -51,15 +51,6 @@ html{scroll-padding-top:64px}
 .pn-au{white-space:nowrap}
 .pn-affs{margin:0;font-size:13.5px;color:#a9c4d8;line-height:1.55}
 .pn-role{font-size:clamp(17px,1.8vw,19px);color:#e3eef7;margin:18px 0 26px;max-width:none;text-align:justify;hyphens:auto}
-.pn-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.pn-stat{background:rgba(10,30,50,.62);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:14px 16px}
-.pn-stat b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 Montserrat,sans-serif;color:#fff;white-space:nowrap}
-.pn-stat b em{font-style:normal;color:#8fd3ff}
-.pn-stat span{display:block;font-size:14px;color:#b9d3e6;margin-top:4px;line-height:1.45}
-.pn-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.pn-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:#fff;color:#0b2540;text-decoration:none;font-weight:600}
-.pn-btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.6)}
-.pn-btn:hover,.pn-btn:focus-visible{background:#6cc0ea;color:#0b2540;outline:none}
 .pn-sw{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;border-radius:3px}
 /* map */
 .pn-mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 310px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
@@ -166,6 +157,34 @@ input[type=range]{width:100%;height:44px;accent-color:#1666a3;margin:0}
 .pn-b{position:absolute;top:0;bottom:0;border-radius:4px;transition:left .45s,width .45s}
 .pn-v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .pn-row.dim{opacity:.25}
+.pn-ts{margin-top:22px;padding:20px 22px}
+.pn-tshead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 20px}
+.pn-kick{margin:0;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pn-tshead h3{margin:2px 0 2px;font:700 22px Montserrat,sans-serif}
+.pn-tsmeta{margin:0;font-size:14px;color:var(--mute)}
+.pn-tssel{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.pn-tssel select{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 10px}
+.pn-tsfig{position:relative;height:clamp(260px,34vw,360px);margin-top:12px;touch-action:pan-y}
+.pn-tsfig svg{display:block;width:100%;height:100%;font:12.5px 'Open Sans',sans-serif;fill:var(--mute)}
+.pn-tsfig svg text{fill:var(--mute)}
+.pn-tsmsg{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--mute)}.pn-tsmsg[hidden]{display:none}
+.pn-tstip{position:absolute;top:10px;z-index:2;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12);min-width:190px}
+.pn-tstip div{display:flex;align-items:center;gap:6px;margin-top:3px}.pn-tstip span{margin-left:auto;padding-left:12px;font-variant-numeric:tabular-nums;font-weight:600}
+.pn-tstip i{width:10px;height:10px;border-radius:50%;flex:none}
+.pn-tsleg{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}
+.pn-tsleg button,.pn-gs{appearance:none;background:none;border:0;padding:6px 2px;font:inherit;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:36px;color:var(--ink)}
+.pn-tsleg button[aria-pressed=false]{opacity:.38}.pn-tsleg button[aria-pressed=false] span{text-decoration:line-through}
+.pn-tsleg button:disabled{cursor:default;opacity:.45}
+.pn-tsleg span{font-variant-numeric:tabular-nums}.pn-gs{cursor:default;color:var(--mute)}
+.pn-tsleg .ln{width:22px;border-top:2.5px solid}.pn-tsleg .ln.dash{border-top-style:dashed}.pn-tsleg .ln.gs{border-color:var(--f-gs);border-top-width:1.5px}
+.pn-tsleg .dot{width:8px;height:8px;border-radius:50%;background:var(--f-obs);margin:0 7px}
+.pn-tsemb{margin:8px 0 0;font-size:14px;color:var(--mute);font-style:italic}
+.pn-tsmore{margin-top:10px;font-size:14.5px}.pn-tsmore summary{cursor:pointer;color:var(--river);font-weight:600;min-height:32px;display:flex;align-items:center}
+.pn-tswrap{overflow-x:auto}
+.pn-tstab{border-collapse:collapse;width:100%;max-width:720px;margin-top:6px;font-variant-numeric:tabular-nums}
+.pn-tstab th,.pn-tstab td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.pn-tstab th[scope=row],.pn-tstab thead th:first-child{text-align:left}.pn-tstab thead th{font-size:13px;color:var(--mute);font-weight:600}
+.pn-subh{margin:52px 0 10px;text-align:center;font:700 20px Montserrat,sans-serif}
 .pn-note{font-size:13.5px;color:var(--mute);margin:12px 0 0}
 .pn-span{grid-column:1/-1}
 .pn-scroll{overflow-x:auto}
@@ -186,13 +205,11 @@ input[type=range]{width:100%;height:44px;accent-color:#1666a3;margin:0}
 .pn-foot a{color:#8fd3ff}
 .pn-foot p{margin:0 0 10px}
 @media(max-width:1000px){.f2-box{display:none}.f2-acc{display:block}.pn-runs{grid-template-columns:repeat(3,minmax(0,1fr))}.pn-charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.pn-mapgrid,.pn-hl,.pn-foot .pn-wrap,.pn-eqs,.pn-meter{grid-template-columns:minmax(0,1fr)}.pn-side{border-left:0;border-top:1px solid var(--line);max-height:none}.pn-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pn-nav{display:none}}
-@media(max-width:600px){.pn-runs,.pn-charts{grid-template-columns:minmax(0,1fr)}.pn-row{grid-template-columns:minmax(0,7.6em) minmax(0,1fr) 3.9em;font-size:13.5px}.pn-stat{padding:12px}.pn-xsec{height:260px}}
-@media(prefers-reduced-motion:reduce){.pn-b{transition:none}}
+@media(max-width:860px){.pn-mapgrid,.pn-hl,.pn-foot .pn-wrap,.pn-eqs,.pn-meter{grid-template-columns:minmax(0,1fr)}.pn-side{border-left:0;border-top:1px solid var(--line);max-height:none}@media(max-width:600px){.pn-runs,.pn-charts{grid-template-columns:minmax(0,1fr)}.pn-row{grid-template-columns:minmax(0,7.6em) minmax(0,1fr) 3.9em;font-size:13.5px}@media(prefers-reduced-motion:reduce){.pn-b{transition:none}}
 </style>
 </head>
 <body>
-<nav class="pn-nav" aria-label="Sections"><ul><li><a href="../../">← Home</a></li><li><a href="#study-area">Study area</a></li><li><a href="#peat-module">Peat module</a></li><li><a href="#experiments">Experiments</a></li><li><a href="#results">Results</a></li><li><a href="#paper">Publication</a></li></ul></nav>
+<nav class="pn-nav" aria-label="Sections"><ul><li><a href="../../">← Home</a></li><li><a href="#peat-module">Peat module</a></li><li><a href="#experiments">Experiments</a></li><li><a href="#results">Results</a></li><li><a href="#paper">Publication</a></li></ul></nav>
 
 <header class="pn-band pn-hero" id="top">
  <div class="pn-wrap">
@@ -201,38 +218,8 @@ input[type=range]{width:100%;height:44px;accent-color:#1666a3;margin:0}
   <p class="pn-authors"><span class="pn-au">Arijit Chakraborty<sup>1,2</sup></span>, <span class="pn-au">Patrick Willems<sup>1</sup></span>, <span class="pn-au">Gabriëlle J. M. De Lannoy<sup>2</sup></span>, <span class="pn-au">David M. Mocko<sup>3,4</sup></span>, <span class="pn-au">Sujay V. Kumar<sup>3</sup></span>, <span class="pn-au">Cenlin He<sup>5</sup></span>, <span class="pn-au">Landry N. Nkaba<sup>7</sup></span>, <span class="pn-au">Bart Crezee<sup>8</sup></span>, <span class="pn-au">Raphael M. Tshimanga<sup>7</sup></span>, <span class="pn-au">Augusto Getirana<sup>3,6</sup></span>, <span class="pn-au">Michel Bechtold<sup>2</sup></span></p>
   <p class="pn-affs"><sup>1</sup>Department of Civil Engineering, KU Leuven, Belgium · <sup>2</sup>Department of Earth and Environmental Sciences, KU Leuven, Belgium · <sup>3</sup>Hydrological Sciences Laboratory, NASA Goddard Space Flight Center, USA · <sup>4</sup>Science Applications International Corporation, USA · <sup>5</sup>NSF National Center for Atmospheric Research, USA · <sup>6</sup>Science Systems and Applications, Inc., USA · <sup>7</sup>Regional School of Water (ERE) &amp; CRREBaC, University of Kinshasa, DR Congo · <sup>8</sup>School of Geography, University of Leeds, UK</p>
   <p class="pn-role">The default Noah-MP land surface model has no peatland physics and leaves the world’s largest tropical peatland complex with a water table well over a metre below the surface. We added subgrid microtopography, peat soil properties, water-level-driven runoff and waterlogging stress for peat cells only. The simulated water table now sits at the peat surface, and the water-level error at 20 monitoring wells falls seven- to eightfold.</p>
-  <div class="pn-stats">
-   <div class="pn-stat"><b>−1.75 → <em>−0.12 m</em></b><span>Median peat water level, default vs peat module (MERRA-2)</span></div>
-   <div class="pn-stat"><b>1.35 → <em>0.17 m</em></b><span>Median RMSE at 20 dip wells (CHIRPS)</span></div>
-   <div class="pn-stat"><b>−1.27 → <em>+0.05 m</em></b><span>Median water-level bias at the wells (CHIRPS)</span></div>
-   <div class="pn-stat"><b><em>19 of 20</em></b><span>Wells where the peat module beats PEATCLSM on RMSE</span></div>
-  </div>
-  <div class="pn-links">
-   <a class="pn-btn" href="https://doi.org/10.5194/egusphere-2026-5287">Read the preprint</a>
-   <a class="pn-btn ghost" href="https://zenodo.org/records/22029413">Model code</a>
-   <a class="pn-btn ghost" href="https://zenodo.org/records/21396257">Simulation data</a>
-  </div>
  </div>
 </header>
-
-<section class="pn-band" id="study-area">
- <div class="pn-wrap">
-  <h2>Study area</h2>
-  <p class="pn-lede">The Cuvette Centrale in the central Congo Basin holds the world’s largest tropical peatland complex, about 16.8 million hectares across the Republic of the Congo and DR Congo. Zoom in from Africa to the peatlands and the 20 dip wells used to evaluate the model.</p>
-  <div class="pn-mapgrid">
-   <div style="position:relative"><div id="lmap" role="region" aria-label="Interactive map of Africa zooming to the Cuvette Centrale peatlands and dip wells"></div><div class="pn-load" id="mload">Loading map layers…</div></div>
-   <aside class="pn-side" aria-label="Map legend">
-    <h3>Go to</h3>
-    <div class="pn-views"><button data-v="africa">Africa</button><button data-v="peat">Peatlands</button><button data-v="wells">All wells</button></div>
-    <h3>Layers</h3>
-    <div class="pn-lyr" id="lyr"></div>
-    <h3>Dip wells (20)</h3>
-    <div id="wlist"></div>
-    <p class="pn-mstat">Click the map to enable scroll-wheel zoom. Select a well to fly to it.</p>
-   </aside>
-  </div>
- </div>
-</section>
 
 <section class="pn-band alt" id="peat-module">
  <div class="pn-wrap">
@@ -293,6 +280,31 @@ input[type=range]{width:100%;height:44px;accent-color:#1666a3;margin:0}
 <section class="pn-band alt" id="results">
  <div class="pn-wrap">
   <h2>Water level results</h2>
+  <p class="pn-lede">The Cuvette Centrale in the central Congo Basin holds the world’s largest tropical peatland complex, about 16.8 million hectares across the Republic of the Congo and DR Congo. Zoom in to the 20 dip wells and select one to compare its observed and simulated water levels.</p>
+  <div class="pn-mapgrid">
+   <div style="position:relative"><div id="lmap" role="region" aria-label="Interactive map of Africa zooming to the Cuvette Centrale peatlands and dip wells"></div><div class="pn-load" id="mload">Loading map layers…</div></div>
+   <aside class="pn-side" aria-label="Map legend">
+    <h3>Go to</h3>
+    <div class="pn-views"><button data-v="africa">Africa</button><button data-v="peat">Peatlands</button><button data-v="wells">All wells</button></div>
+    <h3>Layers</h3>
+    <div class="pn-lyr" id="lyr"></div>
+    <h3>Dip wells (20)</h3>
+    <div id="wlist"></div>
+    <p class="pn-mstat">Click the map to enable scroll-wheel zoom. Select a well to fly to it and see its time series below the map.</p>
+   </aside>
+  </div>
+  <div class="pn-card pn-ts" id="well-ts">
+   <div class="pn-tshead">
+    <div><p class="pn-kick">Water level at the selected well</p><h3 id="tsname">Ekolongouma-SPT5</h3><p class="pn-tsmeta" id="tsmeta"></p></div>
+    <label class="pn-tssel">Well <select id="tssel"></select></label>
+   </div>
+   <div class="pn-tsfig" id="tsfig"></div>
+   <div class="pn-tsleg" id="tsleg" aria-label="Series (click to show or hide)"></div>
+   <p class="pn-tsemb" id="tsemb" hidden>The Mai-Ndombe record is not yet public, so only the model runs and their statistics are shown here.</p>
+   <details class="pn-tsmore"><summary>All statistics for this well</summary><div class="pn-tswrap"><table class="pn-tstab" id="tstab"></table></div></details>
+   <p class="pn-note">Click a well on the map, in the list or in the menu above. Daily Noah-MP and 3-hourly PEATCLSM water levels at the grid cell of the well, over the full record. R and RMSE pair each in-situ reading with the nearest model value within one day. 0 m is the peat surface.</p>
+  </div>
+  <h3 class="pn-subh">Across the peatlands and all wells</h3>
   <p class="pn-lede">Medians over the Cuvette Centrale peat cells (2010–2025) and over the 20 dip wells, as reported in the preprint. Select a run to pick it out in every chart.</p>
   <div class="pn-chips" id="chips"></div>
   <div class="pn-hl">
@@ -406,7 +418,8 @@ else{
  const sites=[...new Set(WELLS.map(w=>w[0]))];
  wlist.innerHTML=sites.map(s=>{const ws=WELLS.map((w,i)=>[w,i]).filter(([w])=>w[0]===s);
   return `<div class="pn-site"><b><i style="background:${SITECOL[s]}"></i>${s}<small>${ws.length} well${ws.length>1?'s':''}</small></b><div class="pn-wells">${ws.map(([w,i])=>`<button data-i="${i}" aria-pressed="false">${w[1]||'well'}</button>`).join('')}</div></div>`}).join('');
- function markWell(i){wlist.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))}
+ function markWell(i){wlist.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));wm.forEach((x,j)=>{x.setRadius(j===i?10:7);x.setStyle({weight:j===i?3:2});if(j===i)x.bringToFront()});if(window.pnShowWell)window.pnShowWell(i)}
+ window.pnMapFly=i=>{markWell(i);const w=WELLS[i];lmap.flyTo([w[3],w[2]],13,{duration:1.2})};
  wlist.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,w=WELLS[i];markWell(i);
   lmap.flyTo([w[3],w[2]],14,{duration:1.2});lmap.once('moveend',()=>wm[i].openPopup())});
  document.querySelector('.pn-views').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lmap.flyToBounds(VIEWS[b.dataset.v],{duration:1.2})});
@@ -529,6 +542,74 @@ function upd(){const z=+wl.value;document.getElementById('wlv').textContent=(z>0
 const r0=document.getElementById('r0'),r3=document.getElementById('r3'),r4=document.getElementById('r4'),r5=document.getElementById('r5'),stEl=document.getElementById('state');
 wl.addEventListener('input',upd);
 const roX=new ResizeObserver(upd);roX.observe(xsec);roX.observe(c0);
+
+/* ---------- well time series, linked to the map ----------
+   Plotting logic follows plot_wtd_timeseries_for_station (LIS_Output_Analysis.ipynb):
+   in-situ = green dots, ground surface = grey dashed line at 0, PEATCLSM = black dashed line at its native 3-hourly step,
+   Noah-MP = daily lines; window = full span of the well record; legend text = R and RMSE per run (nearest match within ±1 day). */
+(function(){
+ const box=document.getElementById('tsfig'),sel=document.getElementById('tssel'),leg=document.getElementById('tsleg'),tab=document.getElementById('tstab'),
+       nameEl=document.getElementById('tsname'),metaEl=document.getElementById('tsmeta'),embEl=document.getElementById('tsemb');
+ const FS=[{k:'clsm',n:'PEATCLSM<sub>MER</sub>',c:'var(--f-clsm)',dash:1},{k:'ch1',n:'NoahMP<sub>Peat=1,CH</sub>',c:'var(--f-ch1)'},{k:'mer1',n:'NoahMP<sub>Peat=1,MER</sub>',c:'var(--f-mer1)'},
+           {k:'ch0',n:'NoahMP<sub>Peat=0,CH</sub>',c:'var(--f-ch0)'},{k:'mer0',n:'NoahMP<sub>Peat=0,MER</sub>',c:'var(--f-mer0)'}];
+ const on={obs:true,clsm:true,ch1:true,mer1:true,ch0:true,mer0:true};
+ let D=null,cur=11,hov=null;
+ const f2=(v,sg)=>v==null||isNaN(v)?'–':(v<0?'−':sg&&v>0?'+':'')+Math.abs(v).toFixed(2);
+ sel.innerHTML=WELLS.map((w,i)=>`<option value="${i}">${wname(w)}</option>`).join('');
+ sel.addEventListener('change',()=>{show(+sel.value);if(window.pnMapFly)window.pnMapFly(+sel.value)});
+ leg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;on[b.dataset.k]=!on[b.dataset.k];b.setAttribute('aria-pressed',on[b.dataset.k]);draw()});
+ const tip=document.createElement('div');tip.className='pn-tstip';tip.hidden=true;box.appendChild(tip);
+ const msgEl=document.createElement('p');msgEl.className='pn-tsmsg';box.appendChild(msgEl);
+ function side(){
+  const w=D&&D[wname(WELLS[cur])],emb=WELLS[cur][0]==='Mai-Ndombe';
+  leg.innerHTML=FS.map(s=>{const st=w&&w.stats[s.k];return `<button data-k="${s.k}" aria-pressed="${on[s.k]}" style="color:${s.c}"><i class="ln${s.dash?' dash':''}" style="border-color:${s.c}"></i><span>${s.n}: ${st?`R=${st[0].toFixed(2)}, RMSE=${st[1].toFixed(2)}`:'…'}</span></button>`}).join('')+
+   `<button data-k="obs" aria-pressed="${on.obs&&!emb}"${emb?' disabled':''}><i class="dot"></i><span>In-Situ${emb?' (not shown)':''}</span></button><span class="pn-gs"><i class="ln dash gs"></i>Ground Surface</span>`;
+  tab.innerHTML=w?`<thead><tr><th scope="col">Run</th><th scope="col">R</th><th scope="col">RMSE (m)</th><th scope="col">Bias (m)</th><th scope="col">ubRMSE (m)</th></tr></thead><tbody>`+
+   FS.map(s=>`<tr><th scope="row" style="color:${s.c}">${s.n}</th>${w.stats[s.k].map((x,c)=>`<td>${f2(x,c===2)}</td>`).join('')}</tr>`).join('')+'</tbody>':'';
+ }
+ function show(i){cur=i;sel.value=i;const w=WELLS[i];hov=null;
+  nameEl.textContent=wname(w);metaEl.textContent=`${SITECTRY[w[0]]} · ${w[3].toFixed(3)}° N, ${w[2].toFixed(3)}° E · in situ: ${w[5]}`;
+  embEl.hidden=w[0]!=='Mai-Ndombe';side();draw()}
+ window.pnShowWell=show;
+ const msg=t=>{box.querySelector('svg')?.remove();tip.hidden=true;msgEl.hidden=false;msgEl.textContent=t};
+ let geo=null;
+ function draw(){
+  const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+  if(!D){msg(D===false?'The time series could not load.':'Loading time series…');return}
+  const w=D[wname(WELLS[cur])];if(!w){msg('No series for this well.');return}msgEl.hidden=true;
+  const emb=WELLS[cur][0]==='Mai-Ndombe',ks=FS.map(s=>s.k).filter(k=>on[k]),showObs=on.obs&&w.obs&&!emb;
+  const all=[...ks.map(k=>w[k]),...(showObs?[w.obs]:[])];
+  const ta=Math.min(...FS.map(s=>w[s.k].s),...(w.obs?[w.obs.s]:[])),tb=Math.max(...FS.map(s=>w[s.k].s+w[s.k].dt*(w[s.k].v.length-1)),...(w.obs?[w.obs.s+24*(w.obs.v.length-1)]:[]));
+  let lo=0,hi=0;all.forEach(a=>a.v.forEach(v=>{if(v!=null){if(v<lo)lo=v;if(v>hi)hi=v}}));const pad=(hi-lo)*0.06||10;lo-=pad;hi+=pad;
+  const m={l:50,r:14,t:12,b:34},X=t=>m.l+(t-ta)/(tb-ta)*(W-m.l-m.r),Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);geo={ta,tb,m,W};
+  const step=[5,10,20,25,50,100].find(s=>(hi-lo)/s<=6);
+  let s=`<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Water level time series at ${wname(WELLS[cur])}"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="none" stroke="var(--line)"/>`;
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)s+=`<line x1="${m.l-4}" x2="${m.l}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--mute)"/><text x="${m.l-7}" y="${Y(v)+4}" text-anchor="end">${v===0?'0':(v<0?'−':'')+(Math.abs(v)/100).toFixed(step<10?2:step<100?1:0)}</text>`;
+  s+=`<text transform="translate(13 ${(H-m.b+m.t)/2}) rotate(-90)" text-anchor="middle" font-weight="600">Water Level (m)</text>`;
+  const d0=new Date(ta*36e5),d1=new Date(tb*36e5),yrs=(tb-ta)/8766,ms=yrs>=4?12:yrs>=1.5?6:3;
+  for(let y=d0.getUTCFullYear();y<=d1.getUTCFullYear();y++)for(let mo=0;mo<12;mo+=ms){const t=Date.UTC(y,mo,1)/36e5;if(t<ta||t>tb)continue;
+   s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${H-m.b}" y2="${H-m.b+4}" stroke="var(--mute)"/><text x="${X(t)}" y="${H-m.b+17}" text-anchor="middle">${ms===12?y:new Date(t*36e5).toLocaleString('en',{month:'short',timeZone:'UTC'})+' '+y}</text>`}
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--f-gs)" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+  FS.slice().reverse().forEach(f=>{if(!on[f.k])return;const a=w[f.k];let p='',pen=false;
+   for(let i=0;i<a.v.length;i++){const v=a.v[i];if(v==null){pen=false;continue}p+=(pen?'L':'M')+X(a.s+i*a.dt).toFixed(1)+' '+Y(v).toFixed(1);pen=true}
+   s+=`<path d="${p}" fill="none" stroke="${f.c}" stroke-width="${f.dash?1.3:1.5}"${f.dash?' stroke-dasharray="5 3"':''} stroke-linejoin="round"/>`});
+  if(showObs){const o=w.obs;let p='';for(let i=0;i<o.v.length;i++)if(o.v[i]!=null)p+=`M${X(o.s+i*24).toFixed(1)} ${Y(o.v[i]).toFixed(1)}h0`;
+   s+=`<path d="${p}" stroke="var(--f-obs)" stroke-width="3.2" stroke-linecap="round"/>`}
+  if(hov!=null){const t=hov,vals=[];
+   if(showObs){const i=Math.round((t-w.obs.s)/24);if(i>=0&&i<w.obs.v.length&&w.obs.v[i]!=null)vals.push(['In-Situ','var(--f-obs)',w.obs.v[i]])}
+   FS.forEach(f=>{if(!on[f.k])return;const a=w[f.k],i=Math.round((t-a.s)/a.dt);if(i>=0&&i<a.v.length&&a.v[i]!=null)vals.push([f.n,f.c,a.v[i]])});
+   s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-dasharray="3 3" opacity=".55"/>`;
+   tip.innerHTML=`<b>${new Date(t*36e5).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</b>`+vals.map(([n,c,v])=>`<div><i style="background:${c}"></i>${n}<span>${f2(v/100,1)} m</span></div>`).join('');
+   tip.hidden=!vals.length;const tx=X(t);tip.style.left=Math.max(4,tx>W*0.55?tx-tip.offsetWidth-12:tx+12)+'px'}else tip.hidden=true;
+  box.querySelector('svg')?.remove();box.insertAdjacentHTML('afterbegin',s+'</svg>');
+ }
+ box.addEventListener('pointermove',e=>{if(!D||!geo)return;const r=box.getBoundingClientRect(),x=e.clientX-r.left,{ta,tb,m,W}=geo;
+  if(x<m.l||x>W-m.r){if(hov!=null){hov=null;draw()}return}hov=Math.round((ta+(x-m.l)/(W-m.l-m.r)*(tb-ta))/24)*24;draw()});
+ box.addEventListener('pointerleave',()=>{hov=null;draw()});
+ new ResizeObserver(()=>draw()).observe(box);
+ show(cur);
+ fetch('wells_ts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;side();draw()}).catch(()=>{D=false;draw()});
+})();
 
 /* ---------- results ---------- */
 const WLV={u:'m',d:2,v:[-1.75,-1.41,-0.12,-0.01,-0.15]};
