@@ -157,6 +157,21 @@ input[type=range]{width:100%;height:44px;accent-color:#1666a3;margin:0}
 .pn-b{position:absolute;top:0;bottom:0;border-radius:4px;transition:left .45s,width .45s}
 .pn-v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .pn-row.dim{opacity:.25}
+.pn-bxg{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.6em;column-gap:10px;font-size:14.5px}
+.pn-bxl,.pn-bxv{position:relative}.pn-bxl span,.pn-bxv span{position:absolute;left:0;right:0;display:flex;align-items:center;transition:opacity .2s}
+.pn-bxv span{justify-content:flex-end}
+.pn-bxp{position:relative;border-left:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute)}
+.pn-bxp .g{position:absolute;top:0;bottom:0;width:1px;background:var(--line);margin-left:-.5px}
+.pn-bx{position:absolute;left:0;right:0;transition:opacity .2s}.pn-bx.dim,.pn-bxl .dim,.pn-bxv .dim{opacity:.25}
+.pn-bxax{position:relative;height:22px;font-size:12.5px;color:var(--mute)}
+.pn-bxax span{position:absolute;top:5px;transform:translateX(-50%);white-space:nowrap}
+.pn-bxax span::before{content:"";position:absolute;left:50%;top:-5px;height:4px;width:1.5px;background:var(--mute)}
+.pn-bxu{font-size:12.5px;color:var(--mute);padding-top:5px}
+.pn-bx .w{position:absolute;top:50%;height:1.5px;background:var(--mute)}
+.pn-bx .cap{position:absolute;top:30%;height:40%;width:1.5px;background:var(--mute);margin-left:-.75px}
+.pn-bx .q{position:absolute;top:6px;bottom:6px;border:2px solid;border-radius:4px;box-sizing:border-box;transition:left .45s,width .45s}
+.pn-bx .m{position:absolute;top:3px;bottom:3px;width:3px;margin-left:-1.5px;border-radius:2px}
+
 .pn-ts{margin-top:22px;padding:20px 22px}
 .pn-tshead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 20px}
 .pn-kick{margin:0;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
@@ -312,14 +327,14 @@ input[type=range]{width:100%;height:44px;accent-color:#1666a3;margin:0}
     <h3>The simulated water table rises to the surface</h3>
     <p>Without peat physics the water table sits 1.4–1.8 m deep. With the peat module it stays near the surface, as observed in this swamp forest.</p>
     <div class="pn-bars" id="b1"></div>
-    <p class="pn-note">Median water level over peat cells, m (0 = mean peat surface).</p>
+    <p class="pn-note">Mean 2010–2025 water level of each peat cell (887 Noah-MP cells, 1,391 PEATCLSM cells; 0 = mean peat surface). Box: middle half of the cells; line and value: median; whiskers: 1.5 × IQR.</p>
    </div>
    <div class="pn-card">
     <h3>Skill against 20 in-situ dip wells</h3>
     <div class="pn-tabs" role="tablist" id="t2"></div>
     <p id="p2"></p>
     <div class="pn-bars" id="b2"></div>
-    <p class="pn-note">Medians of the per-well statistics in Table C2 of the preprint.</p>
+    <p class="pn-note">Per-well statistics of the 20 dip wells (Table C2 of the preprint). Box: middle half of the wells; line and value: median; whiskers: 1.5 × IQR.</p>
    </div>
   </div>
  </div>
@@ -612,27 +627,40 @@ const roX=new ResizeObserver(upd);roX.observe(xsec);roX.observe(c0);
 })();
 
 /* ---------- results ---------- */
-const WLV={u:'m',d:2,v:[-1.75,-1.41,-0.12,-0.01,-0.15]};
+const PEATBOX=[{"n":887,"q1":-1.919,"med":-1.753,"q3":-1.598,"lo":-2.333,"hi":-1.224,"fl":[]},{"n":887,"q1":-1.514,"med":-1.408,"q3":-1.281,"lo":-1.783,"hi":-0.99,"fl":[-1.93]},{"n":887,"q1":-0.163,"med":-0.115,"q3":-0.084,"lo":-0.258,"hi":0.022,"fl":[-0.32,-0.28]},{"n":887,"q1":-0.051,"med":-0.011,"q3":0.026,"lo":-0.149,"hi":0.104,"fl":[-0.22,-0.2,-0.19,-0.18]},{"n":1391,"q1":-0.208,"med":-0.149,"q3":-0.084,"lo":-0.35,"hi":0.037,"fl":[]}];
+const C2N=["Bondonki-SPT4", "Bondonki-SPT5", "Bondonki-SPT6", "Bondzale-SPT3", "Bondzale-SPT4", "Bondzale-SPT6", "Ekolongouma-EKG2", "Ekolongouma-EKG3", "Ekolongouma-SPT0", "Ekolongouma-SPT2", "Ekolongouma-SPT4", "Ekolongouma-SPT5", "Itanga-SPT3", "Itanga-SPT5", "Itanga-SPT6", "Mai-Ndombe", "Lokolama-5.1", "Lokolama-5.3", "Lokolama-5.4", "Ikelemba-5"],C2V=[[[0.68,1.59,-1.52,0.46],[0.78,1.37,-1.33,0.31],[0.72,0.11,0.03,0.11],[0.8,0.13,0.1,0.09],[0.87,0.36,-0.31,0.17]],[[0.04,1.78,-1.75,0.34],[0.43,1.51,-1.49,0.25],[0.35,0.11,0.0,0.11],[0.64,0.11,0.08,0.07],[0.38,0.46,-0.44,0.15]],[[0.25,1.78,-1.75,0.33],[0.57,1.52,-1.5,0.23],[0.48,0.1,-0.01,0.1],[0.71,0.1,0.08,0.06],[0.48,0.46,-0.44,0.14]],[[0.27,1.79,-1.59,0.83],[0.53,1.57,-1.48,0.51],[0.25,0.27,-0.07,0.26],[0.55,0.14,-0.01,0.14],[0.4,0.37,-0.23,0.3]],[[0.11,1.75,-1.53,0.85],[0.4,1.52,-1.42,0.53],[0.09,0.28,-0.01,0.28],[0.41,0.17,0.05,0.16],[0.25,0.36,-0.17,0.32]],[[-0.12,1.78,-1.53,0.93],[0.17,1.53,-1.42,0.59],[-0.12,0.39,-0.01,0.39],[0.23,0.27,0.05,0.27],[0.06,0.43,-0.16,0.4]],[[0.6,1.83,-1.72,0.63],[0.68,1.44,-1.38,0.43],[0.55,0.24,-0.08,0.22],[0.63,0.18,0.05,0.18],[0.56,0.44,-0.37,0.25]],[[0.62,1.79,-1.68,0.62],[0.7,1.4,-1.34,0.42],[0.58,0.22,-0.04,0.21],[0.66,0.19,0.09,0.17],[0.54,0.41,-0.32,0.26]],[[0.12,1.57,-1.4,0.7],[0.29,1.35,-1.27,0.45],[-0.0,0.27,-0.02,0.26],[0.28,0.18,0.04,0.17],[0.03,0.39,-0.21,0.34]],[[0.37,1.48,-1.32,0.67],[0.5,1.26,-1.18,0.45],[0.24,0.22,0.03,0.22],[0.51,0.16,0.1,0.12],[0.35,0.32,-0.14,0.29]],[[0.44,1.39,-1.26,0.59],[0.44,1.3,-1.23,0.43],[0.42,0.16,0.03,0.16],[0.48,0.14,0.05,0.13],[0.52,0.25,-0.13,0.21]],[[0.4,1.48,-1.33,0.65],[0.46,1.27,-1.2,0.42],[0.31,0.22,0.04,0.21],[0.48,0.18,0.11,0.15],[0.38,0.31,-0.14,0.28]],[[0.38,1.49,-1.34,0.65],[0.4,1.29,-1.2,0.46],[0.35,0.23,0.06,0.23],[0.47,0.22,0.12,0.18],[0.46,0.31,-0.15,0.27]],[[0.44,1.56,-1.42,0.65],[0.44,1.35,-1.27,0.46],[0.4,0.21,-0.01,0.21],[0.51,0.16,0.05,0.15],[0.51,0.34,-0.22,0.26]],[[0.52,1.5,-1.37,0.63],[0.48,1.31,-1.23,0.45],[0.5,0.18,0.03,0.18],[0.54,0.17,0.1,0.14],[0.59,0.3,-0.18,0.24]],[[0.84,1.84,-1.75,0.57],[0.95,1.71,-1.62,0.54],[0.88,0.32,-0.28,0.15],[0.92,0.28,-0.23,0.15],[0.74,0.63,-0.6,0.21]],[[0.45,1.07,-1.02,0.32],[0.45,1.33,-1.26,0.41],[0.46,0.13,0.09,0.08],[0.34,0.11,0.04,0.11],[0.31,0.16,-0.05,0.15]],[[0.54,1.05,-1.0,0.3],[0.41,1.31,-1.25,0.41],[0.54,0.12,0.1,0.07],[0.28,0.11,0.05,0.1],[0.34,0.15,-0.04,0.15]],[[0.52,1.05,-1.0,0.3],[0.36,1.32,-1.25,0.42],[0.52,0.13,0.1,0.07],[0.24,0.12,0.04,0.11],[0.29,0.16,-0.04,0.15]],[[0.62,0.86,-0.84,0.21],[0.58,0.86,-0.84,0.18],[0.64,0.28,0.27,0.09],[0.6,0.29,0.28,0.1],[0.49,0.22,0.18,0.13]]];
 const V2=[
- {t:'RMSE',u:'m',d:2,v:[1.57,1.35,0.22,0.17,0.35],p:'Median error falls seven- to eightfold and is lower than PEATCLSM at 19 of the 20 wells.'},
- {t:'Bias',u:'m',d:2,v:[-1.41,-1.27,0.02,0.05,-0.18],p:'The large dry bias of the default model disappears. PEATCLSM keeps a smaller dry bias.'},
- {t:'ubRMSE',u:'m',d:2,v:[0.63,0.43,0.20,0.14,0.25],p:'With bias removed, the peat module with CHIRPS still tracks the water-level fluctuations best.'},
- {t:'Correlation R',u:'',d:2,v:[0.44,0.46,0.44,0.51,0.43],p:'Timing gains are smaller. CHIRPS rainfall plus peat physics gives the highest median correlation.'}];
+ {t:'RMSE',j:1,u:'m',d:2,v:[1.57,1.35,0.22,0.17,0.35],p:'Median error falls seven- to eightfold and is lower than PEATCLSM at 19 of the 20 wells.'},
+ {t:'Bias',j:2,u:'m',d:2,sg:1,v:[-1.41,-1.27,0.02,0.05,-0.18],p:'The large dry bias of the default model disappears. PEATCLSM keeps a smaller dry bias.'},
+ {t:'ubRMSE',j:3,u:'m',d:2,v:[0.63,0.43,0.20,0.14,0.25],p:'With bias removed, the peat module with CHIRPS still tracks the water-level fluctuations best.'},
+ {t:'Correlation R',j:0,u:'',d:2,v:[0.44,0.46,0.44,0.51,0.43],p:'Timing gains are smaller. CHIRPS rainfall plus peat physics gives the highest median correlation.'}];
 let focus=-1;
 const chips=document.getElementById('chips');
 chips.innerHTML=RUNS.map((r,i)=>`<button class="pn-chip" data-i="${i}" aria-pressed="false"><i class="pn-sw" style="background:var(--r-${r.k})"></i>${r.n}</button>`).join('');
 chips.addEventListener('click',e=>{const b=e.target.closest('.pn-chip');if(!b)return;const i=+b.dataset.i;focus=focus===i?-1:i;chips.querySelectorAll('.pn-chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.i===focus));paint()});
-const fmt=(v,d,u)=>(v<0?'−':v>0&&u==='m'?'+':'')+Math.abs(v).toFixed(d)+(u?' '+u:'');
+const fmt=(v,d,u,sg)=>(v<0?'−':v>0&&sg?'+':'')+Math.abs(v).toFixed(d)+(u?' '+u:'');
 const dim=i=>focus>=0&&focus!==i?' dim':'';
-function bars(el,o){
- const lo=Math.min(0,...o.v),hi=Math.max(0,...o.v),sp=(hi-lo)||1,z=(0-lo)/sp*100;
- el.innerHTML=o.v.map((v,i)=>{const a=(Math.min(v,0)-lo)/sp*100,w=Math.max(Math.abs(v)/sp*100,0.6);return `<div class="pn-row${dim(i)}"><span>${RUNS[i].n}</span><div class="pn-tr"><div class="pn-b" style="left:${a}%;width:${w}%;background:var(--r-${RUNS[i].k})"></div>${lo<0?`<div class="pn-zero" style="left:calc(${z}% - 1px)"></div>`:''}</div><span class="pn-v">${fmt(v,o.d,o.u)}</span></div>`}).join('');
+const quant=(a,p)=>{const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p,f=Math.floor(i);return s[f]+(s[Math.min(f+1,s.length-1)]-s[f])*(i-f)};
+function summ(a){const q1=quant(a,.25),med=quant(a,.5),q3=quant(a,.75),r=1.5*(q3-q1),lo=Math.min(...a.filter(v=>v>=q1-r)),hi=Math.max(...a.filter(v=>v<=q3+r));return {q1,med,q3,lo,hi,fl:a.filter(v=>v<lo||v>hi)}}
+function boxes(el,rows,o){
+ const all=[0];rows.forEach(r=>all.push(r.lo,r.hi));
+ let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*0.05;lo-=pad;hi+=pad;
+ const st=[0.05,0.1,0.2,0.25,0.5,1].find(x=>(hi-lo)/x<=6),tk=[];for(let v=Math.ceil(lo/st-1e-9)*st;v<=hi+1e-9;v+=st)tk.push(+v.toFixed(3));
+ const P=v=>((v-lo)/(hi-lo)*100).toFixed(2)+'%',RH=36,GAP=8,n=rows.length,dp=st<0.1?2:st<1?1:0;
+ let h=`<div class="pn-bxg" style="grid-template-rows:${n*RH+(n-1)*GAP+GAP}px auto">`;
+ h+=`<div class="pn-bxl">${rows.map((r,i)=>`<span class="${dim(i)}" style="top:${i*(RH+GAP)}px;height:${RH}px">${RUNS[i].n}</span>`).join('')}</div>`;
+ h+=`<div class="pn-bxp">${tk.map(v=>`<i class="g" style="left:${P(v)}"></i>`).join('')}`+rows.map((r,i)=>{const c=`var(--r-${RUNS[i].k})`;
+  return `<div class="pn-bx${dim(i)}" style="top:${i*(RH+GAP)}px;height:${RH}px"><div class="w" style="left:${P(r.lo)};width:calc(${P(r.hi)} - ${P(r.lo)})"></div><div class="cap" style="left:${P(r.lo)}"></div><div class="cap" style="left:${P(r.hi)}"></div>`+
+  `<div class="q" style="left:${P(r.q1)};width:calc(${P(r.q3)} - ${P(r.q1)});border-color:${c};background:color-mix(in srgb,${c} 28%,transparent)"></div><div class="m" style="left:${P(r.med)};background:${c}"></div></div>`}).join('')+`</div>`;
+ h+=`<div class="pn-bxv">${rows.map((r,i)=>`<span class="pn-v${dim(i)}" style="top:${i*(RH+GAP)}px;height:${RH}px">${fmt(r.med,o.d,o.u,o.sg)}</span>`).join('')}</div>`;
+ h+=`<div></div><div class="pn-bxax">${tk.map(v=>`<span style="left:${P(v)}">${fmt(v,dp,'')}</span>`).join('')}</div><div class="pn-bxu">${o.u||''}</div></div>`;
+ el.innerHTML=h;
 }
 const t2=document.getElementById('t2');let cur=0;
-const go=i=>{cur=i;t2.querySelectorAll('.pn-tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));document.getElementById('p2').textContent=V2[i].p;bars(document.getElementById('b2'),V2[i])};
+const go=i=>{cur=i;t2.querySelectorAll('.pn-tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));document.getElementById('p2').textContent=V2[i].p;boxes(document.getElementById('b2'),RUNS.map((r,k)=>{const a=C2V.map(w=>w[k][V2[i].j]);return summ(a)}),V2[i])};
 t2.innerHTML=V2.map((a,i)=>`<button class="pn-tab" role="tab" data-i="${i}">${a.t}${a.u?' ('+a.u+')':''}</button>`).join('');
 t2.addEventListener('click',e=>{const b=e.target.closest('.pn-tab');if(b)go(+b.dataset.i)});
-function paint(){bars(document.getElementById('b1'),WLV);go(cur)}
+function paint(){boxes(document.getElementById('b1'),PEATBOX,{u:'m',d:2,sg:1});go(cur)}
 paint();
 }
 </script>
