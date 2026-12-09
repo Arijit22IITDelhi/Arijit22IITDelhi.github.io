@@ -155,7 +155,8 @@ html{scroll-padding-top:64px}
 .lrfig{margin:4px 0 22px;border:1px solid var(--line);border-radius:8px;padding:16px 16px 12px}
 .lrfh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 18px;margin-bottom:6px}.lrfh b{font-family:Montserrat,system-ui,sans-serif}
 .lrleg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mute)}.lrleg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.lrbox{max-width:560px}.lrbox svg{display:block;width:100%;height:auto}.lrbox text{font:12px "Open Sans",system-ui,sans-serif;fill:var(--mute)}.lrbox .t{font:600 13px Montserrat,system-ui,sans-serif;fill:var(--ink)}
+.lrpair{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:center}.lrmap img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}.lrmap span{display:block;font-size:13.5px;color:var(--mute);margin-top:6px;text-align:center}
+@media(max-width:760px){.lrpair{grid-template-columns:minmax(0,1fr)}}.lrbox svg{display:block;width:100%;height:auto}.lrbox text{font:12px "Open Sans",system-ui,sans-serif;fill:var(--mute)}.lrbox .t{font:600 13px Montserrat,system-ui,sans-serif;fill:var(--ink)}
 .lrfig figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.55}
 
 .lrstats{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -261,7 +262,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    <h3>Peatland parameterization in Noah-MP v5.0 yields realistic peat water levels in the world’s largest tropical peatland complex</h3>
    <figure class="lrfig" id="skill">
     <div class="lrfh"><b>RMSE against 20 in-situ dip wells</b><ul class="lrleg" id="skleg"></ul></div>
-    <div class="lrbox" id="skbox"></div>
+    <div class="lrpair"><div class="lrbox" id="skbox"></div><div class="lrmap"><a href="research/congo-peat/#study-area"><img src="research/congo-peat/study-area.png" alt="Map of the study area: the Cuvette Centrale peatlands across the Republic of the Congo and DR Congo, the Noah-MP model domain, and the 20 dip wells at 7 sites" width="840" height="860" loading="lazy"></a><span>Study area: Cuvette Centrale peatlands, Congo Basin</span></div></div>
     <figcaption>Water-level RMSE at the 20 dip wells (Table C2 of the preprint; box: middle half of the wells, line: median, whiskers: 1.5 × IQR). The median error falls from 1.35 m to 0.17 m, about eightfold, and the peat module has the lower error at every one of the 20 wells. Both runs use CHIRPS rainfall. <a href="research/congo-peat/#results">Explore every well <span aria-hidden="true">→</span></a></figcaption>
    </figure>
    <p>The default Noah-MP land surface model has no peatland physics and puts the water table of the Congo Basin’s Cuvette Centrale peatlands well over a metre below the surface. Adding microtopography, peat soil properties, water-level-driven runoff and waterlogging stress brings it to the peat surface, and cuts the water-level error at 20 monitoring wells seven- to eightfold.</p>
