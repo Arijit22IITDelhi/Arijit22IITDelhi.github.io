@@ -262,7 +262,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
    <figure class="lrfig" id="skill">
     <div class="lrfh"><b>RMSE against 20 in-situ dip wells</b><ul class="lrleg" id="skleg"></ul></div>
     <div class="lrbox" id="skbox"></div>
-    <figcaption>Water-level RMSE at each of the 20 dip wells, per model run (box: middle half of the wells, line: median, whiskers: full range, dots: individual wells). The peat module with CHIRPS rainfall has the lowest error: median 0.16 m, against 1.35 m without the peat module. <a href="research/congo-peat/#results">Explore every well <span aria-hidden="true">→</span></a></figcaption>
+    <figcaption>Water-level RMSE at each of the 20 dip wells, per model run (box: middle half of the wells, line: median, whiskers: full range). The peat module with CHIRPS rainfall has the lowest error: median 0.16 m, against 1.35 m without the peat module. <a href="research/congo-peat/#results">Explore every well <span aria-hidden="true">→</span></a></figcaption>
    </figure>
    <p>The default Noah-MP land surface model has no peatland physics and puts the water table of the Congo Basin’s Cuvette Centrale peatlands well over a metre below the surface. Adding microtopography, peat soil properties, water-level-driven runoff and waterlogging stress brings it to the peat surface, and cuts the water-level error at 20 monitoring wells seven- to eightfold.</p>
    <ul class="lrstats"><li><b>−1.75 → −0.12 m</b><span>median peat water level</span></li><li><b>1.35 → 0.17 m</b><span>median RMSE at 20 dip wells</span></li><li><b>19 of 20</b><span>wells better than PEATCLSM</span></li></ul>
@@ -452,8 +452,8 @@ document.getElementById('skbox').innerHTML=MET.map(([name,ix,[lo,hi],ticks])=>{
  s+=ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"${t===0?' stroke-width="1.6"':''}/><text x="${L-5}" y="${y(t)+4}" text-anchor="end">${t}</text>`).join('');
  RUNS.forEach(([k,n,c],j)=>{const v=Object.values(ST).map(w=>w[k][ix]).sort((a,b)=>a-b),x=L+bw*j+bw/2,hw=bw*0.3;
   const [q1,md,q3]=[q(v,.25),q(v,.5),q(v,.75)];
-  s+=`<g><title>${n}: median ${md.toFixed(2)}, middle half ${q1.toFixed(2)} to ${q3.toFixed(2)}</title><line x1="${x}" x2="${x}" y1="${y(v[0])}" y2="${y(v[v.length-1])}" stroke="${c}" stroke-width="1.4"/><rect x="${x-hw}" y="${y(q3)}" width="${2*hw}" height="${Math.max(1.5,y(q1)-y(q3))}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="1.6" rx="2"/><line x1="${x-hw}" x2="${x+hw}" y1="${y(md)}" y2="${y(md)}" stroke="${c}" stroke-width="3"/>`;
-  v.forEach((a,i)=>{s+=`<circle cx="${x+((i*7)%11-5)*hw/9}" cy="${y(a)}" r="1.9" fill="${c}" fill-opacity=".75"/>`});s+='</g>'});
+  s+=`<g><title>${n}: median ${md.toFixed(2)}, middle half ${q1.toFixed(2)} to ${q3.toFixed(2)}</title><path d="M${x} ${y(v[0])}V${y(q1)}M${x} ${y(q3)}V${y(v[v.length-1])}M${x-hw/2} ${y(v[0])}H${x+hw/2}M${x-hw/2} ${y(v[v.length-1])}H${x+hw/2}" stroke="${c}" stroke-width="1.5" fill="none"/><rect x="${x-hw}" y="${y(q3)}" width="${2*hw}" height="${Math.max(1.5,y(q1)-y(q3))}" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="1.6" rx="2"/><line x1="${x-hw}" x2="${x+hw}" y1="${y(md)}" y2="${y(md)}" stroke="${c}" stroke-width="3"/>`;
+  s+='</g>'});
  return s+'</svg>'}).join('');
 }
 </script>
