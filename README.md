@@ -1,6 +1,6 @@
 # Arijit Chakraborty – research website
 
-Live at https://arijit22iitdelhi.github.io
+Live at https://research.arijitc.org (also https://arijit22iitdelhi.github.io)
 
 - `index.html` – the whole page (text, publications, styling).
 - `cover.jpg`, `profile.jpg`, `project-bg.jpg` – images.
