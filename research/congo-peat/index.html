@@ -51,15 +51,6 @@ html{scroll-padding-top:64px}
 .pn-au{white-space:nowrap}
 .pn-affs{margin:0;font-size:13.5px;color:#a9c4d8;line-height:1.55}
 .pn-role{font-size:clamp(17px,1.8vw,19px);color:#e3eef7;margin:18px 0 26px;max-width:none;text-align:justify;hyphens:auto}
-.pn-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.pn-stat{background:rgba(10,30,50,.62);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:14px 16px}
-.pn-stat b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 Montserrat,sans-serif;color:#fff;white-space:nowrap}
-.pn-stat b em{font-style:normal;color:#8fd3ff}
-.pn-stat span{display:block;font-size:14px;color:#b9d3e6;margin-top:4px;line-height:1.45}
-.pn-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.pn-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;background:#fff;color:#0b2540;text-decoration:none;font-weight:600}
-.pn-btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.6)}
-.pn-btn:hover,.pn-btn:focus-visible{background:#6cc0ea;color:#0b2540;outline:none}
 .pn-sw{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;border-radius:3px}
 /* map */
 .pn-mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 310px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
@@ -193,6 +184,7 @@ input[type=range]{width:100%;height:44px;accent-color:#1666a3;margin:0}
 .pn-tstab{border-collapse:collapse;width:100%;max-width:720px;margin-top:6px;font-variant-numeric:tabular-nums}
 .pn-tstab th,.pn-tstab td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .pn-tstab th[scope=row],.pn-tstab thead th:first-child{text-align:left}.pn-tstab thead th{font-size:13px;color:var(--mute);font-weight:600}
+.pn-subh{margin:52px 0 10px;text-align:center;font:700 20px Montserrat,sans-serif}
 .pn-note{font-size:13.5px;color:var(--mute);margin:12px 0 0}
 .pn-span{grid-column:1/-1}
 .pn-scroll{overflow-x:auto}
@@ -213,13 +205,11 @@ input[type=range]{width:100%;height:44px;accent-color:#1666a3;margin:0}
 .pn-foot a{color:#8fd3ff}
 .pn-foot p{margin:0 0 10px}
 @media(max-width:1000px){.f2-box{display:none}.f2-acc{display:block}.pn-runs{grid-template-columns:repeat(3,minmax(0,1fr))}.pn-charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.pn-mapgrid,.pn-hl,.pn-foot .pn-wrap,.pn-eqs,.pn-meter{grid-template-columns:minmax(0,1fr)}.pn-side{border-left:0;border-top:1px solid var(--line);max-height:none}.pn-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pn-nav{display:none}}
-@media(max-width:600px){.pn-runs,.pn-charts{grid-template-columns:minmax(0,1fr)}.pn-row{grid-template-columns:minmax(0,7.6em) minmax(0,1fr) 3.9em;font-size:13.5px}.pn-stat{padding:12px}.pn-xsec{height:260px}}
-@media(prefers-reduced-motion:reduce){.pn-b{transition:none}}
+@media(max-width:860px){.pn-mapgrid,.pn-hl,.pn-foot .pn-wrap,.pn-eqs,.pn-meter{grid-template-columns:minmax(0,1fr)}.pn-side{border-left:0;border-top:1px solid var(--line);max-height:none}@media(max-width:600px){.pn-runs,.pn-charts{grid-template-columns:minmax(0,1fr)}.pn-row{grid-template-columns:minmax(0,7.6em) minmax(0,1fr) 3.9em;font-size:13.5px}@media(prefers-reduced-motion:reduce){.pn-b{transition:none}}
 </style>
 </head>
 <body>
-<nav class="pn-nav" aria-label="Sections"><ul><li><a href="../../">← Home</a></li><li><a href="#study-area">Study area</a></li><li><a href="#peat-module">Peat module</a></li><li><a href="#experiments">Experiments</a></li><li><a href="#results">Results</a></li><li><a href="#paper">Publication</a></li></ul></nav>
+<nav class="pn-nav" aria-label="Sections"><ul><li><a href="../../">← Home</a></li><li><a href="#peat-module">Peat module</a></li><li><a href="#experiments">Experiments</a></li><li><a href="#results">Results</a></li><li><a href="#paper">Publication</a></li></ul></nav>
 
 <header class="pn-band pn-hero" id="top">
  <div class="pn-wrap">
@@ -228,49 +218,8 @@ input[type=range]{width:100%;height:44px;accent-color:#1666a3;margin:0}
   <p class="pn-authors"><span class="pn-au">Arijit Chakraborty<sup>1,2</sup></span>, <span class="pn-au">Patrick Willems<sup>1</sup></span>, <span class="pn-au">Gabriëlle J. M. De Lannoy<sup>2</sup></span>, <span class="pn-au">David M. Mocko<sup>3,4</sup></span>, <span class="pn-au">Sujay V. Kumar<sup>3</sup></span>, <span class="pn-au">Cenlin He<sup>5</sup></span>, <span class="pn-au">Landry N. Nkaba<sup>7</sup></span>, <span class="pn-au">Bart Crezee<sup>8</sup></span>, <span class="pn-au">Raphael M. Tshimanga<sup>7</sup></span>, <span class="pn-au">Augusto Getirana<sup>3,6</sup></span>, <span class="pn-au">Michel Bechtold<sup>2</sup></span></p>
   <p class="pn-affs"><sup>1</sup>Department of Civil Engineering, KU Leuven, Belgium · <sup>2</sup>Department of Earth and Environmental Sciences, KU Leuven, Belgium · <sup>3</sup>Hydrological Sciences Laboratory, NASA Goddard Space Flight Center, USA · <sup>4</sup>Science Applications International Corporation, USA · <sup>5</sup>NSF National Center for Atmospheric Research, USA · <sup>6</sup>Science Systems and Applications, Inc., USA · <sup>7</sup>Regional School of Water (ERE) &amp; CRREBaC, University of Kinshasa, DR Congo · <sup>8</sup>School of Geography, University of Leeds, UK</p>
   <p class="pn-role">The default Noah-MP land surface model has no peatland physics and leaves the world’s largest tropical peatland complex with a water table well over a metre below the surface. We added subgrid microtopography, peat soil properties, water-level-driven runoff and waterlogging stress for peat cells only. The simulated water table now sits at the peat surface, and the water-level error at 20 monitoring wells falls seven- to eightfold.</p>
-  <div class="pn-stats">
-   <div class="pn-stat"><b>−1.75 → <em>−0.12 m</em></b><span>Median peat water level, default vs peat module (MERRA-2)</span></div>
-   <div class="pn-stat"><b>1.35 → <em>0.17 m</em></b><span>Median RMSE at 20 dip wells (CHIRPS)</span></div>
-   <div class="pn-stat"><b>−1.27 → <em>+0.05 m</em></b><span>Median water-level bias at the wells (CHIRPS)</span></div>
-   <div class="pn-stat"><b><em>19 of 20</em></b><span>Wells where the peat module beats PEATCLSM on RMSE</span></div>
-  </div>
-  <div class="pn-links">
-   <a class="pn-btn" href="https://doi.org/10.5194/egusphere-2026-5287">Read the preprint</a>
-   <a class="pn-btn ghost" href="https://zenodo.org/records/22029413">Model code</a>
-   <a class="pn-btn ghost" href="https://zenodo.org/records/21396257">Simulation data</a>
-  </div>
  </div>
 </header>
-
-<section class="pn-band" id="study-area">
- <div class="pn-wrap">
-  <h2>Study area</h2>
-  <p class="pn-lede">The Cuvette Centrale in the central Congo Basin holds the world’s largest tropical peatland complex, about 16.8 million hectares across the Republic of the Congo and DR Congo. Zoom in from Africa to the peatlands and the 20 dip wells used to evaluate the model.</p>
-  <div class="pn-mapgrid">
-   <div style="position:relative"><div id="lmap" role="region" aria-label="Interactive map of Africa zooming to the Cuvette Centrale peatlands and dip wells"></div><div class="pn-load" id="mload">Loading map layers…</div></div>
-   <aside class="pn-side" aria-label="Map legend">
-    <h3>Go to</h3>
-    <div class="pn-views"><button data-v="africa">Africa</button><button data-v="peat">Peatlands</button><button data-v="wells">All wells</button></div>
-    <h3>Layers</h3>
-    <div class="pn-lyr" id="lyr"></div>
-    <h3>Dip wells (20)</h3>
-    <div id="wlist"></div>
-    <p class="pn-mstat">Click the map to enable scroll-wheel zoom. Select a well to fly to it and see its time series below the map.</p>
-   </aside>
-  </div>
-  <div class="pn-card pn-ts" id="well-ts">
-   <div class="pn-tshead">
-    <div><p class="pn-kick">Water level at the selected well</p><h3 id="tsname">Ekolongouma-SPT5</h3><p class="pn-tsmeta" id="tsmeta"></p></div>
-    <label class="pn-tssel">Well <select id="tssel"></select></label>
-   </div>
-   <div class="pn-tsfig" id="tsfig"></div>
-   <div class="pn-tsleg" id="tsleg" aria-label="Series (click to show or hide)"></div>
-   <p class="pn-tsemb" id="tsemb" hidden>The Mai-Ndombe record is not yet public, so only the model runs and their statistics are shown here.</p>
-   <details class="pn-tsmore"><summary>All statistics for this well</summary><div class="pn-tswrap"><table class="pn-tstab" id="tstab"></table></div></details>
-   <p class="pn-note">Click a well on the map, in the list or in the menu above. Daily Noah-MP and 3-hourly PEATCLSM water levels at the grid cell of the well, over the full record. R and RMSE pair each in-situ reading with the nearest model value within one day. 0 m is the peat surface.</p>
-  </div>
- </div>
-</section>
 
 <section class="pn-band alt" id="peat-module">
  <div class="pn-wrap">
@@ -331,6 +280,31 @@ input[type=range]{width:100%;height:44px;accent-color:#1666a3;margin:0}
 <section class="pn-band alt" id="results">
  <div class="pn-wrap">
   <h2>Water level results</h2>
+  <p class="pn-lede">The Cuvette Centrale in the central Congo Basin holds the world’s largest tropical peatland complex, about 16.8 million hectares across the Republic of the Congo and DR Congo. Zoom in to the 20 dip wells and select one to compare its observed and simulated water levels.</p>
+  <div class="pn-mapgrid">
+   <div style="position:relative"><div id="lmap" role="region" aria-label="Interactive map of Africa zooming to the Cuvette Centrale peatlands and dip wells"></div><div class="pn-load" id="mload">Loading map layers…</div></div>
+   <aside class="pn-side" aria-label="Map legend">
+    <h3>Go to</h3>
+    <div class="pn-views"><button data-v="africa">Africa</button><button data-v="peat">Peatlands</button><button data-v="wells">All wells</button></div>
+    <h3>Layers</h3>
+    <div class="pn-lyr" id="lyr"></div>
+    <h3>Dip wells (20)</h3>
+    <div id="wlist"></div>
+    <p class="pn-mstat">Click the map to enable scroll-wheel zoom. Select a well to fly to it and see its time series below the map.</p>
+   </aside>
+  </div>
+  <div class="pn-card pn-ts" id="well-ts">
+   <div class="pn-tshead">
+    <div><p class="pn-kick">Water level at the selected well</p><h3 id="tsname">Ekolongouma-SPT5</h3><p class="pn-tsmeta" id="tsmeta"></p></div>
+    <label class="pn-tssel">Well <select id="tssel"></select></label>
+   </div>
+   <div class="pn-tsfig" id="tsfig"></div>
+   <div class="pn-tsleg" id="tsleg" aria-label="Series (click to show or hide)"></div>
+   <p class="pn-tsemb" id="tsemb" hidden>The Mai-Ndombe record is not yet public, so only the model runs and their statistics are shown here.</p>
+   <details class="pn-tsmore"><summary>All statistics for this well</summary><div class="pn-tswrap"><table class="pn-tstab" id="tstab"></table></div></details>
+   <p class="pn-note">Click a well on the map, in the list or in the menu above. Daily Noah-MP and 3-hourly PEATCLSM water levels at the grid cell of the well, over the full record. R and RMSE pair each in-situ reading with the nearest model value within one day. 0 m is the peat surface.</p>
+  </div>
+  <h3 class="pn-subh">Across the peatlands and all wells</h3>
   <p class="pn-lede">Medians over the Cuvette Centrale peat cells (2010–2025) and over the 20 dip wells, as reported in the preprint. Select a run to pick it out in every chart.</p>
   <div class="pn-chips" id="chips"></div>
   <div class="pn-hl">

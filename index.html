@@ -152,6 +152,7 @@ html{scroll-padding-top:64px}
 .lrtag{display:inline-block;font:600 12px Montserrat,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--river);margin-bottom:8px}
 .lr h3{font-size:clamp(19px,2vw,24px);margin-bottom:12px}
 .lr p{margin:0 0 18px;color:var(--mute)}
+.lrfig{margin:4px 0 20px}.lrfig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.lrfig figcaption{font-size:14.5px;color:var(--mute);margin-top:8px;line-height:1.55}.lrfig figcaption b{color:var(--ink)}
 .lrstats{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .lrstats li{background:var(--alt);border-radius:8px;padding:12px 14px}
 .lrstats b{display:block;font:700 clamp(18px,2vw,22px)/1.2 Montserrat,system-ui,sans-serif;color:var(--river);white-space:nowrap}
@@ -253,6 +254,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="lrtxt">
    <span class="lrtag">GMD preprint · 2026</span>
    <h3>Peatland parameterization in Noah-MP v5.0 yields realistic peat water levels in the world’s largest tropical peatland complex</h3>
+   <figure class="lrfig"><a href="research/congo-peat/#well-ts"><img src="research/congo-peat/highlight-bondonki-spt5.png" alt="Water level time series at dip well Bondonki-SPT5, April 2013 to May 2014: in-situ readings stay near the peat surface; Noah-MP with the peat module tracks them closely, while the default model sits 1 to 2.5 m too deep" width="1920" height="944" loading="lazy"></a>
+    <figcaption><b>Highlight: dip well Bondonki-SPT5</b> (Republic of the Congo, 2013–2014). With CHIRPS rainfall, the peat module fits the measured water level best of all five runs: R = 0.64 and RMSE = 0.11 m, against R = 0.35 with MERRA-2 rainfall and RMSE = 1.51 m without the peat module.</figcaption></figure>
    <p>The default Noah-MP land surface model has no peatland physics and puts the water table of the Congo Basin’s Cuvette Centrale peatlands well over a metre below the surface. Adding microtopography, peat soil properties, water-level-driven runoff and waterlogging stress brings it to the peat surface, and cuts the water-level error at 20 monitoring wells seven- to eightfold.</p>
    <ul class="lrstats"><li><b>−1.75 → −0.12 m</b><span>median peat water level</span></li><li><b>1.35 → 0.17 m</b><span>median RMSE at 20 dip wells</span></li><li><b>19 of 20</b><span>wells better than PEATCLSM</span></li></ul>
    <div class="lrbtns"><a class="lrbtn" href="research/congo-peat/">Explore the interactive research page <span aria-hidden="true">→</span></a><a class="lrbtn ghost" href="https://doi.org/10.5194/egusphere-2026-5287" target="_blank" rel="noopener">Read the preprint <span aria-hidden="true">↗</span></a></div>
