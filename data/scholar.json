@@ -1,6 +1,4 @@
 {
- "updated": "2026-12-08",
- "source": "manual",
  "metrics": {
   "citations": {
    "all": 22,
@@ -33,17 +31,44 @@
   {
    "title": "Improved soil moisture estimation and detection of irrigation signal by incorporating SMAP soil moisture into the Indian Land Data Assimilation System (ILDAS)",
    "year": 2024,
-   "citations": 17
+   "citations": 16
   },
   {
    "title": "Joint assimilation of satellite soil moisture and vegetation conditions improves estimates of gross primary production and evapotranspiration over South Asia",
    "year": 2025,
-   "citations": 3
+   "citations": 4
   },
   {
    "title": "Trends and drivers of ecosystem water use efficiency and carbon uptake modeled across South Asia",
    "year": 2026,
    "citations": 2
+  },
+  {
+   "title": "Peatland hydrology in Noah-MP land surface model v5. 0: parameterization and evaluation over the Congo peatlands",
+   "year": 2026,
+   "citations": 0
+  },
+  {
+   "title": "CYGNSS based Mapping of Inundation Dynamics in Congo Peatlands Using Machine Learning",
+   "year": 2026,
+   "citations": 0
+  },
+  {
+   "title": "Advancing tropical peatland hydrology in the Noah-MP land surface model",
+   "year": 2026,
+   "citations": 0
+  },
+  {
+   "title": "Enhancing Gross Primary Productivity and Evapotranspiration Estimates through Joint Assimilation of Soil Moisture and Leaf Area Index in the Brahmaputra River Basin",
+   "year": 2024,
+   "citations": 0
+  },
+  {
+   "title": "Incorporating Data Assimilation into Land Surface Model simulation for better estimation of Surface Soil Moisture over India",
+   "year": 2024,
+   "citations": 0
   }
- ]
+ ],
+ "updated": "2026-12-15",
+ "source": "Google Scholar page"
 }
